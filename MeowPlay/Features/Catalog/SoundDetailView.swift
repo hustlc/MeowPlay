@@ -89,7 +89,7 @@ struct SoundDetailView: View {
             }
             .alert("Start at low volume", isPresented: $isShowingSafetyAlert) {
                 Button("Cancel", role: .cancel) {}
-                Button("Play Once") {
+                Button("Play") {
                     didAcknowledgeSafety = true
                     performPlay()
                 }
@@ -113,7 +113,7 @@ struct SoundDetailView: View {
     private var playButtonTitle: String {
         if audioPlayer.playingSoundID == card.id { return "Stop" }
         if audioPlayer.cooldownSoundID == card.id { return "Wait a moment" }
-        return "Play Once"
+        return "Play"
     }
 
     private var reactionPicker: some View {
@@ -154,12 +154,11 @@ struct SoundDetailView: View {
     }
 
     private func performPlay() {
-        guard audioPlayer.play(card) else {
-            localError = audioPlayer.errorMessage ?? "The audio could not be played."
+        var message: String?
+        guard PlaybackRecorder.play(card, audioPlayer: audioPlayer, modelContext: modelContext, error: &message) else {
+            localError = message ?? "The audio could not be played."
             return
         }
-        modelContext.insert(PlaybackEntry(soundID: card.id))
-        saveContext()
         successfulPlayCount += 1
         canRecordReaction = true
     }

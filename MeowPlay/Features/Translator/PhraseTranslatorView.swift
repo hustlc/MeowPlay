@@ -27,10 +27,10 @@ struct PhraseTranslatorView: View {
                 }
                 .padding()
             }
-            .navigationTitle("Cat Translator")
+            .navigationTitle("Cat Translator (for fun)")
             .alert("Start at low volume", isPresented: $isShowingSafetyAlert) {
                 Button("Cancel", role: .cancel) {}
-                Button("Play Once") {
+                Button("Play") {
                     didAcknowledgeSafety = true
                     requestPlay()
                 }
@@ -119,6 +119,9 @@ struct PhraseTranslatorView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
+                Text("Keyword match only. Entertainment, not real translation.")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
             }
             .padding()
             .background(.purple.opacity(0.10), in: RoundedRectangle(cornerRadius: 16))
@@ -188,15 +191,16 @@ struct PhraseTranslatorView: View {
     }
 
     private func playTranslation() {
-        guard let translation, audioPlayer.play(translation.card) else {
-            localError = audioPlayer.errorMessage ?? "The audio could not be played."
+        guard let translation else { return }
+        var message: String?
+        guard PlaybackRecorder.play(
+            translation.card,
+            audioPlayer: audioPlayer,
+            modelContext: modelContext,
+            error: &message
+        ) else {
+            localError = message ?? "The audio could not be played."
             return
-        }
-        modelContext.insert(PlaybackEntry(soundID: translation.card.id))
-        do {
-            try modelContext.save()
-        } catch {
-            localError = "Your local journal could not be saved."
         }
         successfulPlayCount += 1
     }

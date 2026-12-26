@@ -2,8 +2,19 @@
 
 `LegalSite` is the static website for MeowPlay, including the official homepage, Privacy Policy, Terms of Use, and Support page. It is prepared for Cloudflare Pages and does not require a server or database.
 
-`play.html` is the browser soundboard. It loads the 19 launch sounds from
-`audio/` and keeps favorites in the visitor's browser with local storage.
+## Browser soundboard is retired (2026-12-26)
+
+The browser soundboard (`play.html`, `play.js`, `sound-catalog.json`, and `audio/`) has been removed from this deployable directory so that no audio files are publicly hosted and to avoid conflicting with the iOS app's in-app purchase. A complete, restorable snapshot lives in `../Archive/LegalSite-Play-v1/`.
+
+Do not deploy `Archive/` or re-add `play.html` / `audio/` to `LegalSite` unless the website preview is deliberately relaunched and its audio-rights and App Store licensing position have been reviewed.
+
+## Pages in this directory
+
+- `index.html` — homepage and release updates entry
+- `privacy.html` — Privacy Policy
+- `terms.html` — Terms of Use
+- `support.html` — Support and release updates
+- `app-icon.png`, `styles.css`, `_headers` — site assets
 
 The public support page is `https://ko-fi.com/hustlicong`. Keep this link
 public; never add PayPal credentials or Ko-fi account tokens to the repository.

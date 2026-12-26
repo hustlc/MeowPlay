@@ -18,7 +18,7 @@ MeowPlay is a playful soundboard made for curious cats and the people who love t
 
 Choose a friendly intent such as “Come Here,” “I’m Mom,” or “Play With Me,” play a gentle cat sound once, and observe your cat’s response. Save favorite sounds, organize Premium playlists, and record simple reactions in a private journal stored on your device.
 
-Use Cat Translator to turn a short human phrase into a playful cat-sound choice. It is a mood-based entertainment feature, not a literal animal-language translation.
+Use Cat Translator (for fun only) to turn a short human phrase into a playful cat-sound choice. It uses simple on-device keyword matching as a mood-based entertainment feature; it is not a literal animal-language translation product.
 
 FREE FEATURES
 
@@ -41,7 +41,7 @@ Subscriptions are available monthly or annually. Eligible customers may receive 
 
 MeowPlay is designed for entertainment and enrichment. It does not translate animal language or provide veterinary or behavioral advice. Cats may respond differently. Begin at low volume and stop if your cat seems uncomfortable.
 
-The current browser preview and voluntary support page are available at the official MeowPlay website and Ko-fi page. Tips are optional and do not unlock paid app features.
+MeowPlay is in development for iPhone. The browser soundboard has been retired; the official website now hosts release information, legal pages, and support. The support page and optional Ko-fi tips are at the official MeowPlay website; tips are voluntary and do not unlock paid app features.
 
 ## Keywords
 
@@ -49,9 +49,9 @@ cat sounds,meow,soundboard,kitten,cat play,pet journal,cat reaction,purr
 
 ## Review notes
 
-MeowPlay is an entertainment soundboard, not an animal-language translator. The English card titles describe playful human intents; they do not claim literal semantic meaning.
+MeowPlay is an entertainment soundboard, not an animal-language translator. The English card titles describe playful human intents; they do not claim literal semantic meaning. "Cat Translator (for fun only)" is labelled as entertainment in the tab title, the intro, and the result footnote ("Keyword match only. Entertainment, not real translation."); it performs on-device keyword matching only.
 
-Six cards are free in the current launch catalog. To reach the Premium paywall, open any card marked with a lock, tap “See Premium options” in Settings, or use Cat Translator on a phrase that maps to a Premium sound. Free users normally receive a playable free suggestion from Cat Translator. Restore Purchases and Manage Subscription are both under Settings > Premium.
+Six cards are free in the current launch catalog. To reach the Premium paywall, open any card marked with a lock, tap “See Premium options” in Settings, or use Cat Translator (for fun only) on a phrase that maps to a Premium sound. Free users normally receive a playable free suggestion from Cat Translator. Restore Purchases and Manage Subscription are both under Settings > Premium.
 
 No login is required. The app does not request microphone, camera, location, contacts, or tracking permission. Favorites, playlists, playback history, and reaction entries remain on device.
 

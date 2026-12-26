@@ -1,13 +1,20 @@
+import SwiftData
 import SwiftUI
 
 struct CatalogView: View {
+    @Environment(\.modelContext) private var modelContext
     @EnvironmentObject private var catalog: CatalogStore
     @EnvironmentObject private var entitlements: EntitlementStore
+    @EnvironmentObject private var audioPlayer: AudioPlayer
+    @AppStorage("didAcknowledgeSoundSafety") private var didAcknowledgeSafety = false
     @AppStorage("successfulPlayCount") private var successfulPlayCount = 0
     @State private var searchText = ""
     @State private var selectedCategory: SoundCategory?
     @State private var selectedCard: SoundCard?
+    @State private var pendingCard: SoundCard?
     @State private var isShowingPaywall = false
+    @State private var isShowingSafetyAlert = false
+    @State private var localError: String?
 
     private var filteredCards: [SoundCard] {
         catalog.cards.filter { card in
@@ -49,6 +56,61 @@ struct CatalogView: View {
             .sheet(isPresented: $isShowingPaywall) {
                 PaywallView()
             }
+            .alert("Start at low volume", isPresented: $isShowingSafetyAlert) {
+                Button("Cancel", role: .cancel) {
+                    pendingCard = nil
+                }
+                Button("Play") {
+                    didAcknowledgeSafety = true
+                    if let card = pendingCard {
+                        play(card)
+                    }
+                    pendingCard = nil
+                }
+            } message: {
+                Text("Your cat may react differently. Stop playback if they move away, flatten their ears, or seem uncomfortable.")
+            }
+            .alert("Couldn’t play that sound", isPresented: errorBinding) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(localError ?? "Please try again.")
+            }
+        }
+    }
+
+    private var errorBinding: Binding<Bool> {
+        Binding(
+            get: { localError != nil },
+            set: { if !$0 { localError = nil } }
+        )
+    }
+
+    private func quickPlay(_ card: SoundCard) {
+        if card.isPremium && !entitlements.hasPremium {
+            isShowingPaywall = true
+            return
+        }
+        if audioPlayer.playingSoundID == card.id {
+            audioPlayer.stop()
+            return
+        }
+        if audioPlayer.cooldownSoundID == card.id {
+            return
+        }
+        if didAcknowledgeSafety {
+            play(card)
+        } else {
+            pendingCard = card
+            isShowingSafetyAlert = true
+        }
+    }
+
+    private func play(_ card: SoundCard) {
+        var message: String?
+        if PlaybackRecorder.play(card, audioPlayer: audioPlayer, modelContext: modelContext, error: &message) {
+            successfulPlayCount += 1
+        } else {
+            localError = message ?? "The audio could not be played."
         }
     }
 
@@ -81,7 +143,13 @@ struct CatalogView: View {
     private var soundGrid: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
             ForEach(filteredCards) { card in
-                SoundCardTile(card: card, isLocked: card.isPremium && !entitlements.hasPremium) {
+                SoundCardTile(
+                    card: card,
+                    isLocked: card.isPremium && !entitlements.hasPremium,
+                    isPlaying: audioPlayer.playingSoundID == card.id
+                ) {
+                    quickPlay(card)
+                } onLongPress: {
                     if card.isPremium && !entitlements.hasPremium {
                         isShowingPaywall = true
                     } else {
@@ -140,45 +208,68 @@ private struct CategoryChip: View {
 struct SoundCardTile: View {
     let card: SoundCard
     let isLocked: Bool
+    var isPlaying: Bool = false
     let action: () -> Void
+    var onLongPress: (() -> Void)?
 
     var body: some View {
-        Button(action: action) {
-            VStack(alignment: .leading, spacing: 14) {
-                HStack {
-                    Image(systemName: card.category.systemImage)
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Image(systemName: card.category.systemImage)
+                    .font(.title2)
+                    .foregroundStyle(.purple)
+                Spacer()
+                if isLocked {
+                    Image(systemName: "lock.fill")
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                } else {
+                    Image(systemName: isPlaying ? "waveform" : "play.circle.fill")
                         .font(.title2)
                         .foregroundStyle(.purple)
-                    Spacer()
-                    if isLocked {
-                        Image(systemName: "lock.fill")
-                            .foregroundStyle(.secondary)
-                            .accessibilityLabel("Premium")
-                    } else {
-                        Image(systemName: "play.circle.fill")
-                            .font(.title2)
-                            .foregroundStyle(.purple)
-                            .accessibilityHidden(true)
-                    }
+                        .symbolEffect(.variableColor.iterative, options: .repeating, isActive: isPlaying)
+                        .accessibilityHidden(true)
                 }
-                Text(card.title)
-                    .font(.headline)
-                    .foregroundStyle(.primary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Text(card.category.rawValue)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
             }
-            .padding()
-            .frame(minHeight: 128)
-            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 18))
-            .overlay {
-                RoundedRectangle(cornerRadius: 18)
-                    .stroke(Color.purple.opacity(0.12), lineWidth: 1)
-            }
+            Text(card.title)
+                .font(.headline)
+                .foregroundStyle(.primary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Text(isPlaying ? "Playing…" : card.category.rawValue)
+                .font(.caption)
+                .foregroundStyle(isPlaying ? Color.purple : Color.secondary)
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel("\(card.title), \(isLocked ? "Premium" : "play sound")")
+        .padding()
+        .frame(minHeight: 128)
+        .background(
+            (isPlaying ? Color.purple.opacity(0.12) : Color.clear),
+            in: RoundedRectangle(cornerRadius: 18)
+        )
+        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 18))
+        .overlay {
+            RoundedRectangle(cornerRadius: 18)
+                .stroke(
+                    isPlaying ? Color.purple.opacity(0.55) : Color.purple.opacity(0.12),
+                    lineWidth: isPlaying ? 2 : 1
+                )
+        }
+        .scaleEffect(isPlaying ? 1.02 : 1)
+        .animation(.spring(response: 0.28, dampingFraction: 0.62), value: isPlaying)
+        .contentShape(RoundedRectangle(cornerRadius: 18))
+        .onTapGesture { action() }
+        .onLongPressGesture(minimumDuration: 0.45) { onLongPress?() }
+        .accessibilityElement(children: .ignore)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityLabel(accessibilityLabel)
+        .accessibilityHint("Tap to play. Long press for details.")
+        .accessibilityAction { action() }
+        .accessibilityAction(named: "Details") { onLongPress?() }
+    }
+
+    private var accessibilityLabel: String {
+        if isLocked { return "\(card.title), Premium locked" }
+        if isPlaying { return "\(card.title), playing. Tap to stop." }
+        return "\(card.title), tap to play"
     }
 }
 

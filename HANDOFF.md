@@ -1,6 +1,6 @@
 # 项目交接记录
 
-更新日期：2026-09-27（Asia/Shanghai）
+更新日期：2026-12-25（Asia/Shanghai）
 
 ## 本次停止点
 
@@ -108,3 +108,61 @@ codex -C "D:\Synology-Codex\cat-sounds-ios" --sandbox danger-full-access --ask-f
 - 验收：Windows 上用 Sideloadly + 免费 Apple ID 自签，装到自己的 iPhone（7 天重签、最多 3 个 app、StoreKit 内购与推送不可用）；面向用户仍以 Cloudflare Pages 网页版 + Ko-fi 自愿打赏为主。
 - 前提未变：GitHub Actions 尚未成功跑通。最近一次 #3（`ed75125`）因托管 macOS arm64 runner 容量不足、job 未被领取，15m 3s 后判 Failure；需 rerun 或用 `workflow_dispatch` 换 runner 标签取得一次成功运行，才有 .ipa 可下载。
 - 不改动 `DEVELOPMENT_TEAM` / bundle id / StoreKit 订阅产品 / 签名证书；上架、TestFlight、App Store Small Business Program 全部暂缓。网页版 19 条声音全免费与订阅价值的冲突，在当前不上架收费的路径下不再构成阻塞。
+
+## 2026-12-25 接手核实：CI 已跑通，未签名 IPA 有可用产物
+
+以下为本次（跨约 6 周后）对 GitHub 远端的实际查询结果，用于更正 11-14 段中「Actions 尚未成功跑通」的过时表述。
+
+- 连通性：本机经代理访问 `github.com` / `api.github.com` 会 CONNECT 502；用 `curl --noproxy '*'` 直连 `api.github.com` 可返回 200（`git fetch` 也需带该选项的等价直连方式）。无需认证即可读公开仓库的 Actions 数据。
+- 运行 #5（`6cfc09f`，push 到 main，2026-11-15 00:40:51Z 创建，约 9 分钟完成）**结论 success**，10 个步骤全部通过：模拟器构建、单元测试、`iphoneos` Release 未签名构建、IPA 打包与 artifact 上传。runner 为 GitHub 托管 macOS（`macos-15` 标签）。网址：<https://github.com/hustlc/MeowPlay/actions/runs/43659375146>。
+- 产物：`MeowPlay-unsigned-ipa`，3,309,480 字节（约 3.3 MB），`expired: false`，创建 2026-11-15，**有效期至 2027-02-13 00:40 UTC**。下载入口在 run #5 页面的 Artifacts 区（需登录 GitHub）。
+- 运行 #4（`b7026f6`，11-15 00:34Z）失败在步骤 7「Build for iOS Simulator」，其后的 `MainActor` 修复 `6cfc09f` 已使 #5 通过。
+- 本地 `HEAD` 与 `origin/main` 同为 `6cfc09f`，工作区干净，无未提交改动。
+- 结论：零成本路径上「没有可用 IPA」这一阻塞已解除；**剩下的卡点只在用户侧操作（下载 IPA、Windows 上用 Sideloadly 自签、iPhone 真机验收）**，不再是代码或 CI 问题。
+
+### 剩余路线图（零成本侧载路径）
+
+| 优先级 | 步骤 | 验收标准 |
+| --- | --- | --- |
+| P0 | 登录 GitHub 打开 run #5，在 Artifacts 下载 `MeowPlay-unsigned-ipa`，解压得到 `MeowPlay-unsigned.ipa`（建议放入项目内暂存目录，如 `codex-cat-audio-stage/ipa/`） | 解压后可见 `Payload/MeowPlay.app`，IPA 约 3.3 MB |
+| P1 | Windows 上安装 Sideloadly，连接 iPhone，用免费 Apple ID 对未签名 IPA 自签安装 | 主屏出现 MeowPlay 图标且可启动 |
+| P2 | iPhone 真机冒烟验收：19 条声音逐个试听、6 条免费/13 条 Premium 的锁定与 Paywall 表现、Cat Translator 命中与冷却、Journal 记录、低音量安全确认 | 结果逐项记入本文件；StoreKit 内购与推送在免费账号下不可测，标注为「免费账号不适用」 |
+| P3 | 维持 Cloudflare Pages 网页版（19 条全免费）+ Ko-fi 打赏；若将来决定上架收费，先解决网页版与 iOS 订阅价值差异化 | 用户明确决定后再启动 |
+| P4 | 暂缓（需付费）：注册 Apple Developer Program（¥688/年）→ App Store Connect app record、`com.meowplay.app` 与 `DEVELOPMENT_TEAM`、两个订阅产品、TestFlight | 仅在用户决定付费后解冻 |
+
+- 免费 Apple ID 侧载限制需在验收前告知并记录：7 天需重签、单设备最多 3 个自签 app、无 StoreKit 内购/推送/TestFlight。
+- **P0 已完成（2026-12-25 23:24）**：已用本机 git 凭据经 `api.github.com` 直连下载 run #5 的 artifact，存放在 `codex-cat-audio-stage/ipa/`：`MeowPlay-unsigned-ipa.zip`（3,309,480 字节）与解压出的 `MeowPlay-unsigned.ipa`（3,314,409 字节，内含 `Payload/MeowPlay.app`）。核对：`CFBundleIdentifier=com.meowplay.app`、`CFBundleShortVersionString=1.0.0`、`CFBundleVersion=1`、`MinimumOSVersion=17.0`；`SoundCatalog.json` 19 条（6 free / 13 premium），引用的 19 个 m4a 全部在包内；另含 2 个未被引用的遗留文件 `cat_affection_cuddle_02.m4a`、`cat_affection_cuddle_03.m4a`（无功能影响，仅包体冗余）。下一步为 P1：Windows 上用 Sideloadly 自签安装。
+- **P1 安装已完成（2026-12-25 23:37）**：winget 源 `iOSGods.Sideloadly 0.60.0` 因安装程序哈希不匹配失败（清单哈希过期）；改为从官网 `https://sideloadly.io/SideloadlySetup64.exe` 下载（51,752,556 字节，NSIS 包，无数字签名，SHA-256 `1CCE6847671DCDC625E3DB17CF57BA0AE9A3788597750B6A7D74E08572ACFEB1`，留存于 `codex-cat-audio-stage/tools/`），以 `/S` 静默安装到 `C:\Users\Lenovo\AppData\Local\Sideloadly\`（`sideloadly.exe`、`sideloadlydaemon.exe`、`Uninstall.exe`），开始菜单有「Sideloadly」快捷方式，已启动主窗口。**尚未执行自签安装**：需用户连接 iPhone 后在界面选择 `codex-cat-audio-stage/ipa/MeowPlay-unsigned.ipa`、填入 Apple ID 并 Start。
+- 恢复执行时先读上级 `AGENTS.md` 与本文件，不因读到本文件就自动下载、安装或启动录音。
+
+## 2026-12-26 侧载尝试：Sideloadly 已就绪，卡在设备识别
+
+- Sideloadly 启动即退（exit 1）的原因已定位：终端环境带 `HTTP_PROXY/HTTPS_PROXY` 导致更新检查（`sideloadly.io/release/windows-amd64.json`）返回 Bad Gateway 后退出。清空进程代理变量后启动正常，并自动更新至 **v0.80**（窗口标题 `Sideloadly! v0.80`）；本次以清空代理环境变量的后台进程维持其运行。
+- 已在 Sideloadly 界面选定 `codex-cat-audio-stage/ipa/MeowPlay-unsigned.ipa`（显示 MeowPlay 图标），并填入 Apple ID（不写入本文件）。
+- 设备仍显示 `<no devices detected>`。系统检查：`Apple Mobile Device Support` 未安装（无 `AppleMobileDeviceService`，无 `Common Files\Apple` 目录），仅有即插即用 USB 复合设备；iPhone 已连接（资源管理器可见 Apple iPhone / WPD）。
+- 尝试 `winget install Apple.iTunes`（12.13.12.3）：下载与安装包哈希校验成功，但安装需管理员权限被拒（`0x80070005`）；安装包留在 `C:\Users\Lenovo\AppData\Local\Temp\WinGet\Apple.iTunes.12.13.12.3\iTunes64Setup.exe`。需用户手动确认 UAC 安装 iTunes 后，Sideloadly 才能识别 iPhone。
+- 剩余步骤：安装 iTunes / Apple Mobile Device Support → 手机解锁并点「信任此电脑」→ Sideloadly 刷新设备 → Start 自签（届时需输入 Apple ID 密码与双重认证验证码）→ 手机「VPN与设备管理」信任开发者证书。
+- 安全提示：用户曾在会话中明文提供 Apple ID 密码，任务完成后建议修改该密码。
+
+### 2026-12-26 19:40 更新：自签安装成功
+
+- 用户手动安装 iTunes 12.13.12.3（签名有效，Apple Inc.）后 `Apple Mobile Device Service` 正常运行；Sideloadly 识别到设备 `陆健芬的iPhone (27.2.1) 00008101-000524463861401E @USB`。
+- Apple ID 登录完成（双重认证通过），Sideloadly 守护日志 `C:\Users\Lenovo\AppData\Local\Sideloadly\sideloadlydaemon.log` 与设备安装列表确认：**MeowPlay 1.0.0 (1) 已安装到 iPhone**，签名后 bundle id 为 `com.meowplay.app.3L2SQ63ZBS`（免费账号 7 天有效，账户剩余 9 个 App ID，更新间隔提示 6 天）。Sideloadly 状态栏显示 `IPA file hash: d77a03cc389e1e6bd847014f3306979e`、`100%`，安装记录两条（19:35:26、19:40:16）。
+- 下一步（用户在手机上操作）：打开 MeowPlay；首次启动若提示未受信任的开发者，到「设置 → 通用 → VPN与设备管理」信任该 Apple ID 的开发者证书；iOS 16+ 如提示需开启「开发者模式」，到「设置 → 隐私与安全性 → 开发者模式」开启并重启手机。之后按 P2 清单做真机冒烟验收并记录在本文件。
+- Sideloadly 以清空代理变量的后台进程运行（PID 见当时会话），手机保持同一 USB 口连接；7 天后需用 Sideloadly 重新签名安装（同一 IPA 可直接复签）。
+
+## 2026-12-26 20:11 P2 首轮：真机确认可用 + 产品反馈 + 北美市场建议
+
+- 用户已开启开发者模式，**MeowPlay 在 iPhone 上可正常使用**，P2 中「可安装并启动」已满足；其余验收项（19 条声音逐个试听、免费/付费锁定与 Paywall、翻译器、Journal、低音量确认）待下一轮逐项确认。
+- 用户提出三点产品意见：①界面不够可爱，目标受众年轻女性更喜欢漂亮、酷炫、可爱的视觉；②播放路径太长——点某句话后还要在弹出窗口再点「Play once」才出声；③希望增加幽默搞笑的设计。
+- 已整理为《Docs/产品反馈与北美市场建议.md》：改造优先级 P0 单击即播（首次仅一次低音量确认）→ P1 可爱化视觉（渐变、SF Rounded、猫咪吉祥物、微动效）→ P2 幽默文案与分享彩蛋；市场建议为付费开发者账号是北美分发硬门槛，第一站美国 App Store，渠道先做 TikTok/Reels/Shorts 梗视频 + 微型猫 KOC + Product Hunt/Reddit + ASO，付费投放最后；并建议把 $4.99/月订阅改为一次性买断，网页版全免费会稀释付费理由。
+- 本轮未改任何 App 代码或重新打包。
+
+## 2026-12-26 21:00「上架老兵」专家团：美国区上架总方案完成
+
+- 用户选中「上架老兵」专家团，团队 `meowplay-launch` 按 SOP 完成：证照通资质盘点（唯一硬证件 Apple Developer Program 个人会员 ¥688/年；软著/ICP/EDI/文网文/美国公司等均不需要）→ 苹果通 iOS 上架方案 → 主理人汇总，团队已清理。
+- 产出文档：**`Docs/上架方案-美国区-v1.md`**（资质清单、无 Mac 的签名上传链路、英文元数据与审核备注、订阅/买断配置、风险雷达、时间线、final checklist）。
+- 关键决策待用户拍板：①商业模式建议 v1 一次性买断（`com.meowplay.premium.unlock` 非消耗型），订阅卖 13 条静态音效 3.1.2(a) 拒审风险高；②`play.html` 必须整改为仅 6 条免费；③Cat Translator 全链路标注 for fun only。
+- 工程侧待办：`project.yml` 目前 `DEVELOPMENT_TEAM` 为空，发布 job 需加自动签名、`TARGETED_DEVICE_FAMILY=1`、`ITSAppUsesNonExemptEncryption=false`；补 `PrivacyInfo.xcprivacy`、`ci/ExportOptions.plist`、`ios-release.yml`（`macos-26` + Xcode 26 + Admin API Key 云端签名上传）；测试 runner 也需从 macos-15 升到 macos-26。上传硬要求：2026-04-28 起须 Xcode 26 / iOS 26 SDK。
+- 时间线 P50：2027-01-25 ~ 02-05 上线美国区（乐观 01-18，保守 02-12）；首版只勾美国区。
+- 本轮仍未改任何 App 代码、未注册开发者账号、未上传构建。

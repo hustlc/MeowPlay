@@ -1,6 +1,6 @@
 # MeowPlay
 
-An iOS 17 SwiftUI app for playful, clearly non-literal cat-sound interactions. The iPhone app is the primary product; the Cloudflare Pages site is a lightweight preview and discovery channel. The app is offline-first, has no account system, requests no sensitive permissions, and uses StoreKit 2 for Premium access.
+An iOS 17 SwiftUI app for playful, clearly non-literal cat-sound interactions. The iPhone app is the primary product; the Cloudflare Pages site now carries only release information, legal pages, and support. The browser soundboard was retired on 2026-12-26 and archived under `Archive/LegalSite-Play-v1/`. The app is offline-first, has no account system, requests no sensitive permissions, and uses StoreKit 2 for Premium access.
 
 ## Requirements
 
@@ -58,10 +58,11 @@ The in-app price is always read from StoreKit; it is never hard-coded. Complete 
 
 ## Cat Translator
 
-The native app includes a local `Cat Translator` tab. It maps common words and
+The native app includes a local `Cat Translator (for fun only)` tab. It maps common words and
 phrases to a playful sound-card choice without claiming to translate animal
 language. Input stays on the device; no speech, microphone, network, or AI
-service is required.
+service is required. The result card and onboarding both state that this is
+keyword matching for entertainment, not a translation product.
 
 Free users are matched against the free library first, so a suggested result is
 normally playable. When a phrase maps to a Premium-only sound, the result shows a
