@@ -23,7 +23,8 @@ enum PlaybackRecorder {
         modelContext.insert(PlaybackEntry(soundID: card.id))
         do {
             try modelContext.save()
-        } catch {
+        } catch let saveError {
+            _ = saveError
             error = "Your local journal could not be saved."
         }
         return true

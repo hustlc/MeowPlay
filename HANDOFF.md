@@ -166,3 +166,13 @@ codex -C "D:\Synology-Codex\cat-sounds-ios" --sandbox danger-full-access --ask-f
 - 工程侧待办：`project.yml` 目前 `DEVELOPMENT_TEAM` 为空，发布 job 需加自动签名、`TARGETED_DEVICE_FAMILY=1`、`ITSAppUsesNonExemptEncryption=false`；补 `PrivacyInfo.xcprivacy`、`ci/ExportOptions.plist`、`ios-release.yml`（`macos-26` + Xcode 26 + Admin API Key 云端签名上传）；测试 runner 也需从 macos-15 升到 macos-26。上传硬要求：2026-04-28 起须 Xcode 26 / iOS 26 SDK。
 - 时间线 P50：2027-01-25 ~ 02-05 上线美国区（乐观 01-18，保守 02-12）；首版只勾美国区。
 - 本轮仍未改任何 App 代码、未注册开发者账号、未上传构建。
+
+## 2026-12-26 21:30–22:00 收尾：网页试听器下线归档、P0 单击即播、CI 修复
+
+- **网页试听器下线**：`LegalSite` 移除 `play.html`、`play.js`、`sound-catalog.json`、`audio/`（19 个 m4a）；`index.html` / `support.html` / `README.md` 改为「浏览器试听器已下线，App 准备中」；已用本机 wrangler OAuth 重新部署到 `meowplay-official.pages.dev`，线上文本已确认切换。完整旧站快照保存在 **`Archive/LegalSite-Play-v1/`**（含 `README.md` 写明恢复步骤），以后要再上线直接从该目录拷回并部署即可。另加 `LegalSite/404.html`（「This page took a catnap.」）。
+- **Cat Translator 合规标注**：导航标题改为 `Cat Translator (for fun)`，结果卡片加脚注「Keyword match only. Entertainment, not real translation.」，`Docs/App-Store-Metadata.md` 同步。
+- **P0 单击即播**：新增 `MeowPlay/Services/PlaybackRecorder.swift`（播放 + 写 Journal）；`CatalogView` / `FavoritesView` 改为卡片单击即播放、长按进入详情；首次播放沿用低音量安全确认（`didAcknowledgeSoundSafety`）；`SoundDetailView` / `PhraseTranslatorView` 改用 `PlaybackRecorder`，按钮文案 `Play Once` → `Play`。
+- **工程配置**：`project.yml` 增加 `INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO`；CI 默认 runner `macos-15` → `macos-26`（run #6 实测 runner 为 Xcode 26.6 / iOS 26.5 SDK，符合 2026-04-28 起上传须 Xcode 26 的要求）。
+- **CI 修复**：run #6 失败原因 = `PrivacyInfo.xcprivacy` 重复（`MeowPlay/Resources/PrivacyInfo.xcprivacy` 早已存在且含相同内容，我误在 `MeowPlay/` 根又建了一份，XcodeGen 两个都拷进 bundle → "Multiple commands produce …/PrivacyInfo.xcprivacy"）。已 `git rm MeowPlay/PrivacyInfo.xcprivacy`（保留 Resources 下那份），提交 `beb4460` 并推送；新 run 触发（等待结果，见下条）。
+- **收费模式调研**：新建 `Docs/北美同类产品收费模式调研.md`——同类产品分两派：买量型重订阅（Cat Translator 周 $7.99/$9.99；国内同款因差评改 ¥8/月）与轻量买断（Deutrix 音效板 Lifetime $29.99 / Starter $2.99；2026 新品 Cat Meow Soundboard 直接 $1.99 一次性买断、主打 zero subscriptions）。结论：用户倾向的「全免费 + 打赏」可行（消耗型 IAP 打赏 + 美区外链 Ko-fi 补充，Small Business 抽成 15%；美区外链 2025-04 裁决后暂零抽成但诉讼未终局）；打赏转化经验值 0.5%–2%，1 万 MAU ≈ $300/月，收入上限靠传播量。**建议 v1 全免费 + 打赏，不投广告不做订阅墙；待用户拍板 13 条 Premium 是否全部转免费（或保留 6 免费 + $2.99 买断）。**
+- 待办：确认 `beb4460` 的 CI 结果；P1 视觉可爱化（色系 + 猫咪吉祥物，由助手决定）/ P2 幽默文案与彩蛋尚未动代码；付费开发者账号注册后才能填 `DEVELOPMENT_TEAM`、Secrets 与 `ios-release.yml`。
