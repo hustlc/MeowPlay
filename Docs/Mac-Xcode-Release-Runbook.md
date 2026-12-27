@@ -8,9 +8,9 @@ This project is ready for Mac-side build, StoreKit testing, and App Store Connec
 - Free sounds: 6.
 - Premium sounds: 13.
 - Legal site: https://meowplay-official.pages.dev/
-- Privacy: https://meowplay-official.pages.dev/privacy.html
-- Terms: https://meowplay-official.pages.dev/terms.html
-- Support: https://meowplay-official.pages.dev/support.html
+- Privacy: https://meowplay-official.pages.dev/privacy
+- Terms: https://meowplay-official.pages.dev/terms
+- Support: https://meowplay-official.pages.dev/support
 - Publisher: vista intelligence.
 - Support email: licong28@hotmail.com.
 

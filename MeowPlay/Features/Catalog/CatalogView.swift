@@ -26,24 +26,24 @@ struct CatalogView: View {
 
     var body: some View {
         NavigationStack {
-            Group {
-                if let errorMessage = catalog.errorMessage {
-                    ContentUnavailableView(
-                        "Sounds unavailable",
-                        systemImage: "exclamationmark.triangle",
-                        description: Text(errorMessage)
-                    )
-                } else {
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 18) {
-                            safetyBanner
-                            categoryPicker
-                            if successfulPlayCount >= 3 && !entitlements.unlocksAllSounds {
-                                premiumBanner
+            ZStack {
+                MeowPageBackground()
+                Group {
+                    if let errorMessage = catalog.errorMessage {
+                        MeowEmptyState(mood: .shocked, title: "The cats are napping", message: errorMessage)
+                    } else {
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 18) {
+                                welcomeHeader
+                                safetyBanner
+                                categoryPicker
+                                if successfulPlayCount >= 3 && !entitlements.unlocksAllSounds {
+                                    premiumBanner
+                                }
+                                soundGrid
                             }
-                            soundGrid
+                            .padding(.vertical)
                         }
-                        .padding(.vertical)
                     }
                 }
             }
@@ -114,13 +114,33 @@ struct CatalogView: View {
         }
     }
 
+    private var welcomeHeader: some View {
+        HStack(spacing: 12) {
+            CatMascotView(mood: .happy, size: 66, animated: true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Hi, I'm Sugar")
+                    .font(MeowTheme.captionFont)
+                    .foregroundStyle(MeowTheme.roseInk)
+                    .textCase(.uppercase)
+                Text("Tap a card. One meow, no fuss.")
+                    .font(MeowTheme.font(19, .bold))
+                    .foregroundStyle(MeowTheme.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(14)
+        .meowCard()
+        .padding(.horizontal)
+    }
+
     private var safetyBanner: some View {
         Label("Start at low volume. Stop if your cat moves away or seems uncomfortable.", systemImage: "speaker.wave.1.fill")
-            .font(.footnote)
-            .foregroundStyle(.secondary)
+            .font(MeowTheme.captionFont)
+            .foregroundStyle(MeowTheme.mintInk)
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.orange.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
+            .background(MeowTheme.mint.opacity(0.20), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .padding(.horizontal)
     }
 
@@ -179,7 +199,11 @@ struct CatalogView: View {
                 Image(systemName: "chevron.right")
             }
             .padding()
-            .background(.purple.opacity(0.12), in: RoundedRectangle(cornerRadius: 16))
+            .background(MeowTheme.lavender.opacity(0.16), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .stroke(MeowTheme.lavender.opacity(0.35), lineWidth: 1)
+            }
         }
         .buttonStyle(.plain)
         .padding(.horizontal)
@@ -195,11 +219,22 @@ private struct CategoryChip: View {
     var body: some View {
         Button(action: action) {
             Label(title, systemImage: systemImage)
-                .font(.subheadline.weight(.medium))
-                .padding(.horizontal, 13)
+                .font(MeowTheme.font(14, .semibold))
+                .padding(.horizontal, 14)
                 .padding(.vertical, 9)
-                .foregroundStyle(isSelected ? Color.white : Color.primary)
-                .background(isSelected ? Color.purple : Color.secondary.opacity(0.12), in: Capsule())
+                .foregroundStyle(isSelected ? Color.white : MeowTheme.textPrimary)
+                .background {
+                    if isSelected {
+                        Capsule().fill(MeowTheme.accentGradient)
+                    } else {
+                        Capsule().fill(MeowTheme.card)
+                    }
+                }
+                .overlay {
+                    Capsule()
+                        .stroke(isSelected ? Color.clear : MeowTheme.cardBorder, lineWidth: 1)
+                }
+                .shadow(color: isSelected ? MeowTheme.strawberry.opacity(0.28) : .clear, radius: 6, x: 0, y: 3)
         }
         .buttonStyle(.plain)
     }
@@ -212,50 +247,71 @@ struct SoundCardTile: View {
     let action: () -> Void
     var onLongPress: (() -> Void)?
 
+    private var tint: Color {
+        MeowTheme.categoryColor(card.category)
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Image(systemName: card.category.systemImage)
-                    .font(.title2)
-                    .foregroundStyle(.purple)
+                ZStack {
+                    Circle()
+                        .fill(tint.opacity(0.16))
+                        .frame(width: 42, height: 42)
+                    Image(systemName: card.category.systemImage)
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundStyle(tint)
+                }
                 Spacer()
                 if isLocked {
                     Image(systemName: "lock.fill")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(MeowTheme.textSecondary)
                         .accessibilityHidden(true)
                 } else {
                     Image(systemName: isPlaying ? "waveform" : "play.circle.fill")
-                        .font(.title2)
-                        .foregroundStyle(.purple)
+                        .font(.system(size: 26, weight: .semibold))
+                        .foregroundStyle(isPlaying ? MeowTheme.roseInk : tint)
                         .symbolEffect(.variableColor.iterative, options: .repeating, isActive: isPlaying)
                         .accessibilityHidden(true)
                 }
             }
             Text(card.title)
-                .font(.headline)
-                .foregroundStyle(.primary)
+                .font(MeowTheme.font(16, .bold))
+                .foregroundStyle(MeowTheme.textPrimary)
+                .lineLimit(2)
+                .minimumScaleFactor(0.85)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Text(isPlaying ? "Playing…" : card.category.rawValue)
-                .font(.caption)
-                .foregroundStyle(isPlaying ? Color.purple : Color.secondary)
+                .font(MeowTheme.captionFont)
+                .foregroundStyle(isPlaying ? MeowTheme.roseInk : MeowTheme.textSecondary)
         }
-        .padding()
-        .frame(minHeight: 128)
-        .background(
-            (isPlaying ? Color.purple.opacity(0.12) : Color.clear),
-            in: RoundedRectangle(cornerRadius: 18)
-        )
-        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 18))
+        .padding(14)
+        .frame(minHeight: 132)
+        .background {
+            ZStack {
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .fill(MeowTheme.card)
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .fill(
+                        LinearGradient(
+                            colors: [tint.opacity(isPlaying ? 0.24 : 0.13), tint.opacity(0.02)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+            }
+        }
         .overlay {
-            RoundedRectangle(cornerRadius: 18)
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .stroke(
-                    isPlaying ? Color.purple.opacity(0.55) : Color.purple.opacity(0.12),
+                    isPlaying ? MeowTheme.roseInk.opacity(0.75) : tint.opacity(0.25),
                     lineWidth: isPlaying ? 2 : 1
                 )
         }
-        .scaleEffect(isPlaying ? 1.02 : 1)
+        .shadow(color: tint.opacity(isPlaying ? 0.30 : 0.12), radius: isPlaying ? 14 : 8, x: 0, y: 5)
+        .scaleEffect(isPlaying ? 1.03 : 1)
         .animation(.spring(response: 0.28, dampingFraction: 0.62), value: isPlaying)
-        .contentShape(RoundedRectangle(cornerRadius: 18))
+        .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .onTapGesture { action() }
         .onLongPressGesture(minimumDuration: 0.45) { onLongPress?() }
         .accessibilityElement(children: .ignore)

@@ -18,14 +18,17 @@ struct PhraseTranslatorView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
-                    intro
-                    input
-                    result
-                    safetyNote
+            ZStack {
+                MeowPageBackground()
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 22) {
+                        intro
+                        input
+                        result
+                        safetyNote
+                    }
+                    .padding()
                 }
-                .padding()
             }
             .navigationTitle("Cat Translator (for fun)")
             .alert("Start at low volume", isPresented: $isShowingSafetyAlert) {
@@ -49,24 +52,39 @@ struct PhraseTranslatorView: View {
     }
 
     private var intro: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Label("Just for fun", systemImage: "sparkles")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.purple)
-            Text("Turn human words into a cat-sound moment.")
-                .font(.largeTitle.bold())
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 12) {
+                CatMascotView(mood: .curious, size: 84, animated: true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Label("Just for fun", systemImage: "sparkles")
+                        .font(MeowTheme.captionFont)
+                        .foregroundStyle(MeowTheme.roseInk)
+                    Text("Turn human words into a cat-sound moment.")
+                        .font(MeowTheme.font(26, .heavy))
+                        .foregroundStyle(MeowTheme.textPrimary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
             Text("Type a phrase and MeowPlay will choose a playful sound based on its mood.")
-                .foregroundStyle(.secondary)
+                .font(MeowTheme.bodyFont)
+                .foregroundStyle(MeowTheme.textSecondary)
         }
     }
 
     private var input: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             Text("What do you want to say?")
-                .font(.headline)
+                .font(MeowTheme.headlineFont)
+                .foregroundStyle(MeowTheme.textPrimary)
             TextField("For example: Come here, little friend", text: $phrase, axis: .vertical)
+                .font(MeowTheme.bodyFont)
                 .lineLimit(1...4)
-                .textFieldStyle(.roundedBorder)
+                .padding(12)
+                .background(MeowTheme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .stroke(MeowTheme.cardBorder, lineWidth: 1)
+                }
                 .submitLabel(.go)
                 .onSubmit { translate() }
             Button {
@@ -75,8 +93,7 @@ struct PhraseTranslatorView: View {
                 Label("Make It Meow", systemImage: "wand.and.stars")
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
+            .buttonStyle(MeowPrimaryButtonStyle())
             .disabled(phrase.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || catalog.cards.isEmpty)
         }
     }
@@ -86,30 +103,37 @@ struct PhraseTranslatorView: View {
         if let translation {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Playful interpretation")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.purple)
+                    .font(MeowTheme.captionFont)
+                    .foregroundStyle(MeowTheme.roseInk)
                     .textCase(.uppercase)
                 Text("“\(translation.phrase)”")
-                    .font(.headline)
+                    .font(MeowTheme.headlineFont)
+                    .foregroundStyle(MeowTheme.textPrimary)
                 Text("becomes \(translation.mood):")
-                    .foregroundStyle(.secondary)
+                    .font(MeowTheme.bodyFont)
+                    .foregroundStyle(MeowTheme.textSecondary)
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(translation.card.title)
-                            .font(.title3.bold())
+                            .font(MeowTheme.font(20, .bold))
+                            .foregroundStyle(MeowTheme.textPrimary)
                         Text(translation.card.category.rawValue)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .font(MeowTheme.captionFont)
+                            .foregroundStyle(MeowTheme.categoryColor(translation.card.category))
                     }
                     Spacer()
                     Button {
                         requestPlay()
                     } label: {
                         Image(systemName: playButtonImage(for: translation.card))
-                            .font(.title2)
+                            .font(.title3.weight(.bold))
                             .frame(width: 48, height: 48)
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.plain)
+                    .foregroundStyle(.white)
+                    .background(MeowTheme.accentGradient, in: Circle())
+                    .shadow(color: MeowTheme.strawberry.opacity(0.3), radius: 8, x: 0, y: 4)
+                    .opacity(audioPlayer.cooldownSoundID == translation.card.id && audioPlayer.playingSoundID != translation.card.id ? 0.45 : 1)
                     .disabled(audioPlayer.cooldownSoundID == translation.card.id && audioPlayer.playingSoundID != translation.card.id)
                     .accessibilityLabel(playButtonLabel(for: translation.card))
                     .accessibilityHint("Plays once and never loops")
@@ -117,31 +141,32 @@ struct PhraseTranslatorView: View {
                 if translation.card.isPremium && !entitlements.unlocksAllSounds {
                     Label("Premium sound. Unlock MeowPlay Premium to play this result.", systemImage: "lock.fill")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(MeowTheme.textSecondary)
                 }
                 Text("Keyword match only. Entertainment, not real translation.")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(MeowTheme.textSecondary)
             }
-            .padding()
-            .background(.purple.opacity(0.10), in: RoundedRectangle(cornerRadius: 16))
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .meowCard()
         } else {
-            ContentUnavailableView(
-                "Your result will appear here",
-                systemImage: "waveform",
-                description: Text("Try “过来陪我玩” or “I love you, cat.”")
+            MeowEmptyState(
+                mood: .curious,
+                title: "Your result will appear here",
+                message: "Try “过来陪我玩” or “I love you, cat.”"
             )
-            .frame(maxWidth: .infinity)
+            .meowCard()
         }
     }
 
     private var safetyNote: some View {
         Label("Entertainment only. Cats may respond differently. Start quietly and stop if your cat seems uncomfortable.", systemImage: "speaker.wave.1.fill")
-            .font(.footnote)
-            .foregroundStyle(.secondary)
-            .padding()
+            .font(MeowTheme.captionFont)
+            .foregroundStyle(MeowTheme.mintInk)
+            .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.orange.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
+            .background(MeowTheme.mint.opacity(0.20), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
     private var errorBinding: Binding<Bool> {

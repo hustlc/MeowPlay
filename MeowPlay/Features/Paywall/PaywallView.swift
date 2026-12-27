@@ -12,7 +12,7 @@ struct PaywallView: View {
                 VStack(spacing: 22) {
                     Image(systemName: "sparkles")
                         .font(.system(size: 48, weight: .bold))
-                        .foregroundStyle(.purple)
+                        .foregroundStyle(MeowTheme.roseInk)
                         .accessibilityHidden(true)
 
                     VStack(spacing: 8) {
@@ -119,14 +119,14 @@ struct PaywallView: View {
         } label: {
             HStack {
                 Image(systemName: selectedProductID == product.id ? "largecircle.fill.circle" : "circle")
-                    .foregroundStyle(.purple)
+                    .foregroundStyle(MeowTheme.roseInk)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(product.id == AppConfiguration.annualProductID ? "Annual" : "Monthly")
                         .font(.headline)
                     if product.id == AppConfiguration.annualProductID && product.isEligibleForIntroductoryOffer {
                         Text("Your account is eligible for 7 days free")
                             .font(.caption)
-                            .foregroundStyle(.purple)
+                            .foregroundStyle(MeowTheme.roseInk)
                     }
                 }
                 Spacer()
@@ -139,7 +139,7 @@ struct PaywallView: View {
             .background(.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
             .overlay {
                 RoundedRectangle(cornerRadius: 14)
-                    .stroke(selectedProductID == product.id ? Color.purple : Color.clear, lineWidth: 2)
+                    .stroke(selectedProductID == product.id ? MeowTheme.strawberry : Color.clear, lineWidth: 2)
             }
         }
         .buttonStyle(.plain)

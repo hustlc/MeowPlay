@@ -28,45 +28,54 @@ struct FavoritesView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                Picker("Saved section", selection: $section) {
-                    ForEach(SavedSection.allCases) { item in
-                        Text(item.rawValue).tag(item)
+            ZStack {
+                MeowPageBackground()
+                VStack(spacing: 0) {
+                    Picker("Saved section", selection: $section) {
+                        ForEach(SavedSection.allCases) { item in
+                            Text(item.rawValue).tag(item)
+                        }
                     }
-                }
-                .pickerStyle(.segmented)
-                .padding()
+                    .pickerStyle(.segmented)
+                    .padding(.horizontal)
+                    .padding(.top, 8)
+                    .padding(.bottom, 4)
 
-                if section == .playlists {
-                    PlaylistsView(onPremiumRequired: { isShowingPaywall = true })
-                } else {
-                    Group {
-                        if cards.isEmpty {
-                            ContentUnavailableView(
-                                "No favorites yet",
-                                systemImage: "heart",
-                                description: Text("Save the sounds your cat responds to most.")
-                            )
-                        } else {
-                            ScrollView {
-                                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
-                                    ForEach(cards) { card in
-                                        SoundCardTile(
-                                            card: card,
-                                            isLocked: card.isPremium && !entitlements.unlocksAllSounds,
-                                            isPlaying: audioPlayer.playingSoundID == card.id
-                                        ) {
-                                            quickPlay(card)
-                                        } onLongPress: {
-                                            if card.isPremium && !entitlements.unlocksAllSounds {
-                                                isShowingPaywall = true
-                                            } else {
-                                                selectedCard = card
+                    if section == .playlists {
+                        PlaylistsView(onPremiumRequired: { isShowingPaywall = true })
+                    } else {
+                        Group {
+                            if cards.isEmpty {
+                                ScrollView {
+                                    MeowEmptyState(
+                                        mood: .sleepy,
+                                        title: "No favorites yet",
+                                        message: "Tap the heart on any sound your cat responds to, and it will nap here."
+                                    )
+                                    .meowCard()
+                                    .padding(20)
+                                }
+                            } else {
+                                ScrollView {
+                                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
+                                        ForEach(cards) { card in
+                                            SoundCardTile(
+                                                card: card,
+                                                isLocked: card.isPremium && !entitlements.unlocksAllSounds,
+                                                isPlaying: audioPlayer.playingSoundID == card.id
+                                            ) {
+                                                quickPlay(card)
+                                            } onLongPress: {
+                                                if card.isPremium && !entitlements.unlocksAllSounds {
+                                                    isShowingPaywall = true
+                                                } else {
+                                                    selectedCard = card
+                                                }
                                             }
                                         }
                                     }
+                                    .padding()
                                 }
-                                .padding()
                             }
                         }
                     }

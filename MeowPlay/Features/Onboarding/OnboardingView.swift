@@ -4,76 +4,81 @@ struct OnboardingView: View {
     let onComplete: () -> Void
     @State private var page = 0
 
-    var body: some View {
-        VStack(spacing: 24) {
-            TabView(selection: $page) {
-                OnboardingPage(
-                    icon: "cat.fill",
-                    title: "Play. Watch. Connect.",
-                    message: "Explore gentle cat sounds and see how your cat chooses to respond."
-                )
-                .tag(0)
+    private struct OnboardingItem {
+        let mood: MascotMood
+        let title: String
+        let message: String
+    }
 
-                OnboardingPage(
-                    icon: "speaker.wave.2.fill",
-                    title: "Start Quietly",
-                    message: "Lower your media volume before every session. Stop if your cat seems uncomfortable."
-                )
-                .tag(1)
-
-                OnboardingPage(
-                    icon: "hand.raised.fill",
-                    title: "Playful, Not Literal",
-                    message: "Turn a phrase into a playful cat-sound choice. It is entertainment, not a real animal-language translation."
-                )
-                .tag(2)
-            }
-            .tabViewStyle(.page(indexDisplayMode: .always))
-
-            Button(page == 2 ? "Start Playing" : "Continue") {
-                if page == 2 {
-                    onComplete()
-                } else {
-                    withAnimation { page += 1 }
-                }
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .padding(.horizontal, 24)
-            .accessibilityHint(page == 2 ? "Opens the sound library" : "Shows the next introduction page")
-        }
-        .padding(.vertical, 28)
-        .background(
-            LinearGradient(
-                colors: [Color.purple.opacity(0.18), Color.orange.opacity(0.10), .clear],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
+    private let items: [OnboardingItem] = [
+        OnboardingItem(
+            mood: .happy,
+            title: "Play. Watch. Connect.",
+            message: "Explore gentle cat sounds and see how your cat chooses to respond."
+        ),
+        OnboardingItem(
+            mood: .curious,
+            title: "Start Quietly",
+            message: "Lower your media volume before every session. Stop if your cat seems uncomfortable."
+        ),
+        OnboardingItem(
+            mood: .wink,
+            title: "Playful, Not Literal",
+            message: "Turn a phrase into a playful cat-sound choice. It is entertainment, not a real animal-language translation."
         )
+    ]
+
+    var body: some View {
+        ZStack {
+            MeowPageBackground()
+
+            VStack(spacing: 20) {
+                TabView(selection: $page) {
+                    ForEach(Array(items.enumerated()), id: \.offset) { index, item in
+                        OnboardingPage(mood: item.mood, title: item.title, message: item.message)
+                            .tag(index)
+                    }
+                }
+                .tabViewStyle(.page(indexDisplayMode: .always))
+
+                Button(page == items.count - 1 ? "Start Playing" : "Continue") {
+                    if page == items.count - 1 {
+                        onComplete()
+                    } else {
+                        withAnimation { page += 1 }
+                    }
+                }
+                .buttonStyle(MeowPrimaryButtonStyle())
+                .padding(.horizontal, 28)
+                .accessibilityHint(page == items.count - 1 ? "Opens the sound library" : "Shows the next introduction page")
+            }
+            .padding(.vertical, 24)
+        }
     }
 }
 
 private struct OnboardingPage: View {
-    let icon: String
+    let mood: MascotMood
     let title: String
     let message: String
 
     var body: some View {
-        VStack(spacing: 22) {
+        VStack(spacing: 20) {
             Spacer()
-            Image(systemName: icon)
-                .font(.system(size: 72, weight: .semibold))
-                .foregroundStyle(.purple)
-                .accessibilityHidden(true)
+            CatMascotView(mood: mood, size: 172, animated: true)
+                .padding(20)
+                .background(MeowTheme.card.opacity(0.75), in: Circle())
+                .overlay(Circle().stroke(MeowTheme.cardBorder, lineWidth: 1))
+                .shadow(color: MeowTheme.strawberry.opacity(0.16), radius: 18, x: 0, y: 8)
             Text(title)
-                .font(.largeTitle.bold())
+                .font(MeowTheme.font(30, .heavy))
+                .foregroundStyle(MeowTheme.textPrimary)
                 .multilineTextAlignment(.center)
             Text(message)
-                .font(.title3)
-                .foregroundStyle(.secondary)
+                .font(MeowTheme.font(17, .medium))
+                .foregroundStyle(MeowTheme.textSecondary)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, 30)
+                .padding(.horizontal, 34)
             Spacer()
         }
     }

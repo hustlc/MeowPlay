@@ -13,7 +13,7 @@ struct RootView: View {
                 }
             }
         }
-        .tint(.purple)
+        .tint(MeowTheme.roseInk)
     }
 }
 
@@ -30,10 +30,11 @@ private struct MainTabView: View {
                 .tabItem { Label("Favorites", systemImage: "heart.fill") }
 
             JournalView()
-                .tabItem { Label("Journal", systemImage: "chart.bar.fill") }
+                .tabItem { Label("Journal", systemImage: "book.closed.fill") }
 
             SettingsView()
                 .tabItem { Label("Settings", systemImage: "gearshape.fill") }
         }
+        .tint(MeowTheme.roseInk)
     }
 }

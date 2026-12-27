@@ -7,56 +7,85 @@ struct SettingsView: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                Section("Plan") {
-                    HStack {
-                        Label(planTitle, systemImage: planIcon)
-                        Spacer()
-                        if entitlements.isLoading && !entitlements.allAccessFree { ProgressView() }
+            ZStack {
+                MeowPageBackground()
+                List {
+                    Section {
+                        HStack(spacing: 14) {
+                            CatMascotView(mood: .happy, size: 60, animated: true)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("MeowPlay")
+                                    .font(MeowTheme.font(22, .heavy))
+                                    .foregroundStyle(MeowTheme.textPrimary)
+                                Text("Made for curious cats and their humans.")
+                                    .font(MeowTheme.captionFont)
+                                    .foregroundStyle(MeowTheme.textSecondary)
+                            }
+                            Spacer(minLength: 0)
+                        }
+                        .padding(.vertical, 4)
+                    }
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 6, leading: 4, bottom: 6, trailing: 4))
+                    .listRowSeparator(.hidden)
+
+                    Section("Plan") {
+                        HStack {
+                            Label(planTitle, systemImage: planIcon)
+                                .font(MeowTheme.bodyFont.weight(.semibold))
+                                .foregroundStyle(MeowTheme.textPrimary)
+                                .tint(MeowTheme.roseInk)
+                            Spacer()
+                            if entitlements.isLoading && !entitlements.allAccessFree { ProgressView() }
+                        }
+
+                        if entitlements.allAccessFree {
+                            Text("Every sound and feature is free. No subscriptions, no ads, no account. If MeowPlay makes you smile, voluntary tips are welcome on the support page.")
+                                .font(MeowTheme.captionFont)
+                                .foregroundStyle(MeowTheme.textSecondary)
+                            Link("Support MeowPlay", destination: AppConfiguration.supportURL)
+                                .font(MeowTheme.bodyFont.weight(.semibold))
+                                .tint(MeowTheme.roseInk)
+                        } else {
+                            if !entitlements.hasPremium {
+                                Button("See Premium options") { isShowingPaywall = true }
+                            }
+                            Button("Restore Purchases") {
+                                Task { await entitlements.restorePurchases() }
+                            }
+                            .disabled(entitlements.isLoading)
+                            Link("Manage Subscription", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
+                        }
                     }
 
-                    if entitlements.allAccessFree {
-                        Text("Every sound and feature is free. No subscriptions, no ads, no account. If MeowPlay makes you smile, voluntary tips are welcome on the support page.")
+                    Section("About your data") {
+                        Label("No account", systemImage: "person.crop.circle.badge.xmark")
+                        Label("Activity stays on this device", systemImage: "iphone")
+                        Label("No microphone or tracking", systemImage: "hand.raised.fill")
+                    }
+
+                    Section("Legal & support") {
+                        NavigationLink("Privacy") { LegalDocumentView(document: .privacy) }
+                        NavigationLink("Terms") { LegalDocumentView(document: .terms) }
+                        Link("Support", destination: AppConfiguration.supportURL)
+                    }
+
+                    Section("Important") {
+                        Text(AppConfiguration.disclaimer)
                             .font(.footnote)
+                        Text("Begin at low volume and stop if your cat seems uncomfortable.")
+                            .font(.footnote)
+                    }
+
+                    Section {
+                        Text("Version \(appVersion)")
                             .foregroundStyle(.secondary)
-                        Link("Support MeowPlay", destination: AppConfiguration.supportURL)
-                    } else {
-                        if !entitlements.hasPremium {
-                            Button("See Premium options") { isShowingPaywall = true }
-                        }
-                        Button("Restore Purchases") {
-                            Task { await entitlements.restorePurchases() }
-                        }
-                        .disabled(entitlements.isLoading)
-                        Link("Manage Subscription", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
                     }
                 }
-
-                Section("About your data") {
-                    Label("No account", systemImage: "person.crop.circle.badge.xmark")
-                    Label("Activity stays on this device", systemImage: "iphone")
-                    Label("No microphone or tracking", systemImage: "hand.raised.fill")
-                }
-
-                Section("Legal & support") {
-                    NavigationLink("Privacy") { LegalDocumentView(document: .privacy) }
-                    NavigationLink("Terms") { LegalDocumentView(document: .terms) }
-                    Link("Support", destination: AppConfiguration.supportURL)
-                }
-
-                Section("Important") {
-                    Text(AppConfiguration.disclaimer)
-                        .font(.footnote)
-                    Text("Begin at low volume and stop if your cat seems uncomfortable.")
-                        .font(.footnote)
-                }
-
-                Section {
-                    Text("Version \(appVersion)")
-                        .foregroundStyle(.secondary)
-                }
+                .scrollContentBackground(.hidden)
             }
             .navigationTitle("Settings")
+            .tint(MeowTheme.roseInk)
             .sheet(isPresented: $isShowingPaywall) { PaywallView() }
             .alert("App Store", isPresented: messageBinding) {
                 Button("OK", role: .cancel) {}

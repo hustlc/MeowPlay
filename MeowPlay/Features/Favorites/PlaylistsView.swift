@@ -17,19 +17,22 @@ struct PlaylistsView: View {
         List {
             if !entitlements.unlocksAllSounds {
                 Section {
-                    ContentUnavailableView(
-                        "Premium playlists",
-                        systemImage: "text.badge.plus",
-                        description: Text("Build your own sets of favorite sounds with Premium.")
+                    MeowEmptyState(
+                        mood: .smug,
+                        title: "Premium playlists",
+                        message: "Build your own sets of favorite sounds with Premium."
                     )
                     Button("See Premium options", action: onPremiumRequired)
+                        .buttonStyle(MeowSoftButtonStyle())
                 }
             } else if playlists.isEmpty {
-                ContentUnavailableView(
-                    "No playlists yet",
-                    systemImage: "music.note.list",
-                    description: Text("Create a collection for playtime, greetings, or calm moments.")
+                MeowEmptyState(
+                    mood: .curious,
+                    title: "No playlists yet",
+                    message: "Create a collection for playtime, greetings, or calm moments. Tap the plus in the corner to start."
                 )
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
             } else {
                 ForEach(playlists) { playlist in
                     Section {
@@ -38,6 +41,8 @@ struct PlaylistsView: View {
                                 selectedCard = card
                             } label: {
                                 Label(card.title, systemImage: card.category.systemImage)
+                                    .font(MeowTheme.bodyFont)
+                                    .foregroundStyle(MeowTheme.textPrimary)
                             }
                             .foregroundStyle(.primary)
                         }
@@ -64,6 +69,7 @@ struct PlaylistsView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .scrollContentBackground(.hidden)
         .toolbar {
             if entitlements.unlocksAllSounds {
                 ToolbarItem(placement: .primaryAction) {
@@ -146,7 +152,7 @@ struct PlaylistPickerView: View {
                                 Spacer()
                                 if playlist.soundIDs.contains(soundID) {
                                     Image(systemName: "checkmark.circle.fill")
-                                        .foregroundStyle(.purple)
+                                        .foregroundStyle(MeowTheme.roseInk)
                                 }
                             }
                         }

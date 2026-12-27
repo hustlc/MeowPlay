@@ -31,6 +31,16 @@ delivery. See `Docs/Mac-Xcode-Release-Runbook.md`.
 
 The `.xcodeproj` is generated and intentionally ignored. `project.yml` is the source of truth.
 
+## Design system
+
+- `MeowPlay/Design/MeowTheme.swift` — Strawberry Milk palette (strawberry `#FF6F91` primary), SF Rounded type, gradients, card / button styles, and `MeowEmptyState`.
+- `MeowPlay/Design/CatMascotView.swift` — Sugar, the silver-shaded mascot, vector-drawn with `Canvas` in eight moods (`MascotMood`: happy, wink, love, sleepy, curious, shocked, smug, eating).
+- Spec: `Docs/视觉方案-v1.md`. Screens use `MeowPageBackground`, `.meowCard()`, `MeowPrimaryButtonStyle` / `MeowSoftButtonStyle`, and `MeowTheme` colors instead of system accent colors.
+
+## Voluntary tips (external, not IAP)
+
+All sounds are free and the submitted build has no StoreKit products. Optional tips live on the official website (`https://meowplay-official.pages.dev/support`, handled by Ko-fi) and are linked from Settings, support, and legal pages; the links open Safari. Tips are voluntary, are not a purchase, and do not unlock any content or features. Keep that wording and never show a price inside the app. See `Docs/北美变现与打赏方案.md` for revenue options and red lines.
+
 ## Audio handoff
 
 You do not need to prepare 40 finished files or rename anything. Put approximately 12–16 natural source recordings in `IncomingAudio/`, or attach them to the Codex conversation. WAV, M4A, and MP3 are accepted. Codex will review, normalize, map, and export approved production `.m4a` files into `MeowPlay/Resources/Audio/`. The launch catalog can ship with a smaller, curated set of sounds.
@@ -69,7 +79,7 @@ In all-free mode every suggested result is playable; the earlier free-first matc
 ## Release blockers
 
 - The current launch audio rights and safety approvals are complete. Re-run the validation script after changing audio or catalog files.
-- Support and legal URLs already point to the live MeowPlay Pages site; verify the deployment again before submission if the site changes.
+- Support and legal URLs point to the live MeowPlay Pages site with extensionless paths (`/privacy`, `/terms`, `/support`); verify the deployment again before submission if the site changes.
 - Set the bundle identifier and Apple development team.
 - Generate the Xcode project, run unit/UI checks on macOS, and complete StoreKit sandbox plus TestFlight testing.
 

@@ -23,62 +23,76 @@ struct SoundDetailView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(spacing: 24) {
-                    Image(systemName: card.category.systemImage)
-                        .font(.system(size: 52, weight: .semibold))
-                        .foregroundStyle(.purple)
-                        .frame(width: 110, height: 110)
-                        .background(.purple.opacity(0.12), in: Circle())
+            ZStack {
+                MeowPageBackground()
+                ScrollView {
+                    VStack(spacing: 22) {
+                        ZStack {
+                            Circle()
+                                .fill(MeowTheme.categoryColor(card.category).opacity(0.16))
+                                .frame(width: 112, height: 112)
+                            Circle()
+                                .stroke(MeowTheme.categoryColor(card.category).opacity(0.35), lineWidth: 1.5)
+                                .frame(width: 112, height: 112)
+                            Image(systemName: card.category.systemImage)
+                                .font(.system(size: 46, weight: .semibold))
+                                .foregroundStyle(MeowTheme.categoryColor(card.category))
+                        }
                         .accessibilityHidden(true)
 
-                    VStack(spacing: 6) {
-                        Text(card.title)
-                            .font(.largeTitle.bold())
-                            .multilineTextAlignment(.center)
-                        Text("A playful \(card.category.rawValue.lowercased()) intent")
-                            .foregroundStyle(.secondary)
-                    }
-
-                    Button {
-                        requestPlay()
-                    } label: {
-                        Label(playButtonTitle, systemImage: audioPlayer.playingSoundID == card.id ? "stop.fill" : "play.fill")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
-                    .disabled(audioPlayer.cooldownSoundID == card.id && audioPlayer.playingSoundID != card.id)
-                    .accessibilityHint("Plays once and never loops")
-
-                    Button {
-                        toggleFavorite()
-                    } label: {
-                        Label(isFavorite ? "Remove Favorite" : "Add to Favorites", systemImage: isFavorite ? "heart.fill" : "heart")
-                    }
-                    .buttonStyle(.bordered)
-
-                    Button {
-                        if entitlements.unlocksAllSounds {
-                            isShowingPlaylistPicker = true
-                        } else {
-                            isShowingPaywall = true
+                        VStack(spacing: 6) {
+                            Text(card.title)
+                                .font(MeowTheme.font(30, .heavy))
+                                .foregroundStyle(MeowTheme.textPrimary)
+                                .multilineTextAlignment(.center)
+                            Text("A playful \(card.category.rawValue.lowercased()) intent")
+                                .font(MeowTheme.bodyFont)
+                                .foregroundStyle(MeowTheme.textSecondary)
                         }
-                    } label: {
-                        Label("Add to Playlist", systemImage: "text.badge.plus")
-                    }
-                    .buttonStyle(.bordered)
 
-                    if canRecordReaction {
-                        reactionPicker
-                    }
+                        Button {
+                            requestPlay()
+                        } label: {
+                            Label(playButtonTitle, systemImage: audioPlayer.playingSoundID == card.id ? "stop.fill" : "play.fill")
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(MeowPrimaryButtonStyle())
+                        .disabled(audioPlayer.cooldownSoundID == card.id && audioPlayer.playingSoundID != card.id)
+                        .accessibilityHint("Plays once and never loops")
 
-                    Text(AppConfiguration.disclaimer)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
+                        HStack(spacing: 12) {
+                            Button {
+                                toggleFavorite()
+                            } label: {
+                                Label(isFavorite ? "Remove Favorite" : "Add to Favorites", systemImage: isFavorite ? "heart.fill" : "heart")
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(MeowSoftButtonStyle())
+
+                            Button {
+                                if entitlements.unlocksAllSounds {
+                                    isShowingPlaylistPicker = true
+                                } else {
+                                    isShowingPaywall = true
+                                }
+                            } label: {
+                                Label("Add to Playlist", systemImage: "text.badge.plus")
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(MeowSoftButtonStyle())
+                        }
+
+                        if canRecordReaction {
+                            reactionPicker
+                        }
+
+                        Text(AppConfiguration.disclaimer)
+                            .font(.caption)
+                            .foregroundStyle(MeowTheme.textSecondary)
+                            .multilineTextAlignment(.center)
+                    }
+                    .padding(24)
                 }
-                .padding(24)
             }
             .navigationTitle("Sound")
             .navigationBarTitleDisplayMode(.inline)
@@ -119,7 +133,8 @@ struct SoundDetailView: View {
     private var reactionPicker: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("How did your cat respond?")
-                .font(.headline)
+                .font(MeowTheme.headlineFont)
+                .foregroundStyle(MeowTheme.textPrimary)
             ForEach(CatReaction.allCases) { reaction in
                 Button {
                     record(reaction)
@@ -128,10 +143,12 @@ struct SoundDetailView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .buttonStyle(.bordered)
+                .tint(MeowTheme.roseInk)
             }
         }
-        .padding()
-        .background(.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 16))
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .meowCard(cornerRadius: 18)
     }
 
     private var errorBinding: Binding<Bool> {
