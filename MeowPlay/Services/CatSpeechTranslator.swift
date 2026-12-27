@@ -36,8 +36,8 @@ struct CatSpeechTranslation: Equatable {
     }
 }
 
-/// Maps the sounds a cat made (typed or tapped) to a humorous human phrase.
-/// Keyword matching only — no microphone, no audio capture, clearly entertainment.
+/// Maps typed or tapped cat sounds to a humorous human phrase.
+/// Used as the no-microphone fallback for Cat → Human: keyword matching only, clearly entertainment.
 struct CatSpeechTranslator {
     private enum Group: String, CaseIterable, Hashable {
         case hiss

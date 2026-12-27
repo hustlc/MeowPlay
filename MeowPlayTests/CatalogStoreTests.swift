@@ -5,14 +5,18 @@ final class CatalogStoreTests: XCTestCase {
     func testBundledCatalogHasExpectedShape() throws {
         let cards = try CatalogStore.load(from: Bundle(for: CatalogStoreTests.self))
 
-        XCTAssertEqual(cards.count, 19)
-        XCTAssertEqual(Set(cards.map(\.id)).count, 19)
-        XCTAssertEqual(cards.filter { $0.tier == .free }.count, 6)
-        XCTAssertTrue(Set(cards.map(\.category)).isSubset(of: Set(SoundCategory.allCases)))
+        XCTAssertEqual(cards.count, 29)
+        XCTAssertEqual(Set(cards.map(\.id)).count, 29)
+        XCTAssertEqual(cards.filter { $0.tier == .free }.count, 8)
+        XCTAssertEqual(Set(cards.map(\.category)), Set(SoundCategory.allCases))
+        XCTAssertEqual(cards.filter { $0.category == .greeting }.count, 5)
+        XCTAssertEqual(cards.filter { $0.category == .calmAndCozy }.count, 5)
         XCTAssertTrue(cards.allSatisfy { $0.assetName.hasSuffix(".m4a") })
         XCTAssertNotNil(cards.first { $0.title == "I'm Mom" })
         XCTAssertNotNil(cards.first { $0.title == "You're Mom" })
         XCTAssertNotNil(cards.first { $0.title == "Come Here" })
+        XCTAssertNotNil(cards.first { $0.title == "Hello, Kitty" })
+        XCTAssertNotNil(cards.first { $0.title == "Cozy Time" })
     }
 
     func testDuplicateIDIsRejected() throws {

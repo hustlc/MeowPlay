@@ -14,5 +14,9 @@ enum AppConfiguration {
     static let supportURL = URL(string: "https://meowplay-official.pages.dev/support")!
 
     static let disclaimer = "Designed for entertainment and enrichment. This app does not translate animal language or provide veterinary or behavioral advice. Cats may respond differently."
+
+    /// Explains the playful Cat → Human recording unit. Kept in one place so the app,
+    /// privacy policy, terms, and store metadata stay consistent.
+    static let recordingNote = "The Cat → Human recorder is a playful on-device analysis of rhythm and loudness. Recordings are processed on this device, are never uploaded, and are not speech recognition or real translation."
 }
 

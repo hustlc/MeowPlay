@@ -60,8 +60,29 @@ struct SettingsView: View {
 
                     Section("About your data") {
                         Label("No account", systemImage: "person.crop.circle.badge.xmark")
-                        Label("Activity stays on this device", systemImage: "iphone")
-                        Label("No microphone or tracking", systemImage: "hand.raised.fill")
+                        Label("Activity and recordings stay on this device", systemImage: "iphone")
+                        Label("Recordings are never uploaded", systemImage: "mic.slash.fill")
+                        Label("No tracking or ads", systemImage: "hand.raised.fill")
+                    }
+
+                    Section("Sound credits") {
+                        Text("Several sounds come from Creative Commons and public-domain recordings on Wikimedia Commons and Freesound. Sounds that require attribution are credited here:")
+                            .font(MeowTheme.captionFont)
+                            .foregroundStyle(MeowTheme.textSecondary)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("“Weibliche Britisch Kurzhaar will Futter C1277 MIAUEN” by PantheraLeo1359531")
+                                .font(MeowTheme.bodyFont.weight(.semibold))
+                                .foregroundStyle(MeowTheme.textPrimary)
+                            Text("Wikimedia Commons · CC BY 4.0 · trimmed, filtered, and loudness-normalized for MeowPlay")
+                                .font(MeowTheme.captionFont)
+                                .foregroundStyle(MeowTheme.textSecondary)
+                        }
+                        Link("View source and license", destination: URL(string: "https://commons.wikimedia.org/wiki/File:Weibliche_Britisch_Kurzhaar_will_Futter_C1277_MIAUEN.wav")!)
+                            .font(MeowTheme.bodyFont.weight(.semibold))
+                            .tint(MeowTheme.roseInk)
+                        Link("Full credits on the support page", destination: AppConfiguration.supportURL)
+                            .font(MeowTheme.bodyFont.weight(.semibold))
+                            .tint(MeowTheme.roseInk)
                     }
 
                     Section("Legal & support") {
@@ -72,6 +93,8 @@ struct SettingsView: View {
 
                     Section("Important") {
                         Text(AppConfiguration.disclaimer)
+                            .font(.footnote)
+                        Text(AppConfiguration.recordingNote)
                             .font(.footnote)
                         Text("Begin at low volume and stop if your cat seems uncomfortable.")
                             .font(.footnote)

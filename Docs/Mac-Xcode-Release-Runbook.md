@@ -4,9 +4,9 @@ This project is ready for Mac-side build, StoreKit testing, and App Store Connec
 
 ## Current Release Shape
 
-- Catalog: 19 playable sounds.
-- Free sounds: 6.
-- Premium sounds: 13.
+- Catalog: 29 playable sounds across 8 intents.
+- Free sounds: 8.
+- Premium sounds: 21 (all unlocked in all-free mode).
 - Legal site: https://meowplay-official.pages.dev/
 - Privacy: https://meowplay-official.pages.dev/privacy
 - Terms: https://meowplay-official.pages.dev/terms
@@ -135,7 +135,7 @@ Current intended answers:
 - No account.
 - No tracking.
 - No developer-collected data.
-- No microphone, camera, contacts, location, or advertising identifier permission.
+- Microphone permission (`NSMicrophoneUsageDescription`) is requested only when the user taps record in Cat → Human; the clip is processed on device and never uploaded, so no data is collected. The app does not request camera, contacts, location, or advertising identifier permission.
 - Purchase processing is handled by Apple StoreKit.
 
 Before submission, verify this with Xcode's privacy report and the final dependency set.

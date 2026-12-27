@@ -43,7 +43,7 @@ All sounds are free and the submitted build has no StoreKit products. Optional t
 
 ## Home catalog
 
-The category filter chips are derived from the sounds that actually ship (`availableCategories` in `CatalogView`), so every chip opens a non-empty grid. `SoundCategory` still defines the full intent set, but categories without cards — currently Greeting and Calm & Cozy — are hidden until sounds exist for them.
+The category filter chips are derived from the sounds that actually ship (`availableCategories` in `CatalogView`), so every chip opens a non-empty grid. All eight `SoundCategory` intents now ship with cards (Greeting and Calm & Cozy were filled with licensed recordings), so every chip is visible.
 
 ## Audio handoff
 
@@ -59,7 +59,7 @@ Before release, run:
 
 For staged web-audio capture on Windows, see [`Docs/录音工作流.md`](Docs/录音工作流.md) and [`Scripts/Capture-WebAudio.ps1`](Scripts/Capture-WebAudio.ps1). Raw captures stay under `codex-cat-audio-stage/CapturedWebAudio/` until source rights and cat-safety review are complete.
 
-`Docs/Audio-Rights-Register.csv` tracks the catalog outputs and their source status. The current launch catalog contains 19 playable sounds, all free to play in the all-free launch build; the remaining template rows are reserved for future sound packs and are not part of this release.
+`Docs/Audio-Rights-Register.csv` tracks the catalog outputs and their source status. The current launch catalog contains 29 playable sounds across all eight intents (8 free cards), all free to play in the all-free launch build; the remaining template rows are reserved for future sound packs and are not part of this release. Greeting and Calm & Cozy were filled with Creative Commons / public-domain recordings from Wikimedia Commons and Freesound; the one CC BY 4.0 recording (PantheraLeo1359531) is credited in Settings › Sound credits and on the support page. The staging script and raw downloads live under `codex-cat-audio-stage/ThirdPartyAudio/`.
 
 ## StoreKit setup (dormant in all-free mode)
 
@@ -72,12 +72,13 @@ The in-app price is always read from StoreKit; it is never hard-coded. Complete 
 
 ## Cat Translator
 
-The native app includes a local `Cat Translator (for fun only)` tab with two directions, neither of which claims to translate animal language. Everything runs on device with keyword matching: no speech recognition, microphone, network, or AI service.
+The native app includes a local `Cat Translator (for fun only)` tab with two directions, neither of which claims to translate animal language. Everything runs on device: no network, no cloud service, no speech recognition, and no AI model.
 
 - **Human → Cat** (`PhraseTranslator`): maps common words and phrases to a playful sound-card choice.
-- **Cat → Human** (`CatSpeechTranslator`): the user types their cat's sounds or taps sound chips (`Meow`, `Mrrp`, `Purr`, `Ekekek`, `Hiss`, `Yowl`, also in Chinese such as `喵`, `呼噜`, `嗷`). It returns a humorous human phrase, a 1–5 chatterbox level, and an optional suggested reply card already in the library. Unknown input is labelled "Certified cat monologue" instead of pretending to understand.
+- **Cat → Human** — recording unit (`CatVoiceRecorder` + `CatVoiceFeatureExtractor` + `CatVoiceAnalyzer`): tap the microphone and record up to 10 seconds of your cat. `AVAudioRecorder` metering produces one sample every 50 ms; `CatVoiceFeatureExtractor` turns that stream into rhythm and loudness features (burst count, longest burst, active ratio, peak/quiet level, level variation), and `CatVoiceAnalyzer` maps them to a humorous human phrase, a 1–5 chatterbox level, and an optional suggested reply card already in the library. The clip is written to a temporary file on device, can be replayed once, and is deleted when you record again, leave the translator, or close the app. Recordings are never uploaded. The first recording asks for microphone permission (`INFOPLIST_KEY_NSMicrophoneUsageDescription` in `project.yml`); if access is denied the view explains how to enable it in Settings and the typed fallback stays available.
+- **Typed fallback** (`CatSpeechTranslator`): "No microphone? Type or tap instead" lets the user type their cat's sounds or tap sound chips (`Meow`, `Mrrp`, `Purr`, `Ekekek`, `Hiss`, `Yowl`, also in Chinese such as `喵`, `呼噜`, `嗷`). Keyword matching only; unknown input is labelled "Certified cat monologue" instead of pretending to understand.
 
-The result cards and onboarding state that this is keyword matching for entertainment, not a translation product ("Keyword matching only. Entertainment, not real translation.").
+The result cards and onboarding state that this is entertainment, not a translation product ("Rhythm and loudness only — not speech recognition. Recordings stay on this device and are never uploaded. Entertainment, not real translation." for recordings; "Keyword matching only. Entertainment, not real translation." for typed input).
 
 In all-free mode every suggested result is playable; the earlier free-first matching and lock behavior is only used if the subscription gate is turned back on later. Translator playback uses the same low-volume acknowledgement, five-second cooldown, and local journal recording as the sound library.
 

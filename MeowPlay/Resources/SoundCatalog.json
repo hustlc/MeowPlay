@@ -1,12 +1,62 @@
 [
   {
+    "id": "hello_kitty",
+    "title": "Hello, Kitty",
+    "category": "Greeting",
+    "tier": "free",
+    "safetyTag": "gentle",
+    "assetName": "cat_greeting_hello_01.m4a",
+    "sortOrder": 1,
+    "contentVersion": 1
+  },
+  {
+    "id": "good_morning_cat",
+    "title": "Good Morning, Cat",
+    "category": "Greeting",
+    "tier": "premium",
+    "safetyTag": "gentle",
+    "assetName": "cat_greeting_morning_01.m4a",
+    "sortOrder": 2,
+    "contentVersion": 1
+  },
+  {
+    "id": "nice_to_see_you",
+    "title": "Nice to See You",
+    "category": "Greeting",
+    "tier": "premium",
+    "safetyTag": "gentle",
+    "assetName": "cat_greeting_nice_to_see_you_01.m4a",
+    "sortOrder": 3,
+    "contentVersion": 1
+  },
+  {
+    "id": "welcome_home",
+    "title": "Welcome Home",
+    "category": "Greeting",
+    "tier": "premium",
+    "safetyTag": "gentle",
+    "assetName": "cat_greeting_welcome_home_01.m4a",
+    "sortOrder": 4,
+    "contentVersion": 1
+  },
+  {
+    "id": "hey_little_friend",
+    "title": "Hey, Little Friend",
+    "category": "Greeting",
+    "tier": "premium",
+    "safetyTag": "gentle",
+    "assetName": "cat_greeting_little_friend_01.m4a",
+    "sortOrder": 5,
+    "contentVersion": 1
+  },
+  {
     "id": "im_mom",
     "title": "I'm Mom",
     "category": "Affection",
     "tier": "free",
     "safetyTag": "gentle",
     "assetName": "cat_affection_good_baby_01.m4a",
-    "sortOrder": 1,
+    "sortOrder": 6,
     "contentVersion": 1
   },
   {
@@ -16,7 +66,7 @@
     "tier": "premium",
     "safetyTag": "gentle",
     "assetName": "cat_affection_good_baby_02.m4a",
-    "sortOrder": 2,
+    "sortOrder": 7,
     "contentVersion": 1
   },
   {
@@ -26,7 +76,7 @@
     "tier": "premium",
     "safetyTag": "gentle",
     "assetName": "cat_affection_good_baby_03.m4a",
-    "sortOrder": 3,
+    "sortOrder": 8,
     "contentVersion": 1
   },
   {
@@ -36,7 +86,7 @@
     "tier": "premium",
     "safetyTag": "gentle",
     "assetName": "cat_affection_so_cute_01.m4a",
-    "sortOrder": 4,
+    "sortOrder": 9,
     "contentVersion": 1
   },
   {
@@ -46,7 +96,7 @@
     "tier": "premium",
     "safetyTag": "gentle",
     "assetName": "cat_affection_cuddle_01.m4a",
-    "sortOrder": 5,
+    "sortOrder": 10,
     "contentVersion": 1
   },
   {
@@ -56,7 +106,7 @@
     "tier": "free",
     "safetyTag": "neutral",
     "assetName": "cat_attention_look_at_me_01.m4a",
-    "sortOrder": 6,
+    "sortOrder": 11,
     "contentVersion": 1
   },
   {
@@ -66,7 +116,7 @@
     "tier": "premium",
     "safetyTag": "neutral",
     "assetName": "cat_attention_over_here_01.m4a",
-    "sortOrder": 7,
+    "sortOrder": 12,
     "contentVersion": 1
   },
   {
@@ -76,7 +126,7 @@
     "tier": "premium",
     "safetyTag": "neutral",
     "assetName": "cat_attention_hear_me_01.m4a",
-    "sortOrder": 8,
+    "sortOrder": 13,
     "contentVersion": 1
   },
   {
@@ -86,7 +136,7 @@
     "tier": "premium",
     "safetyTag": "gentle",
     "assetName": "cat_attention_gentle_01.m4a",
-    "sortOrder": 9,
+    "sortOrder": 14,
     "contentVersion": 1
   },
   {
@@ -96,7 +146,7 @@
     "tier": "premium",
     "safetyTag": "neutral",
     "assetName": "cat_attention_one_more_meow_01.m4a",
-    "sortOrder": 10,
+    "sortOrder": 15,
     "contentVersion": 1
   },
   {
@@ -106,7 +156,7 @@
     "tier": "free",
     "safetyTag": "gentle",
     "assetName": "cat_come_here_touch_01.m4a",
-    "sortOrder": 11,
+    "sortOrder": 16,
     "contentVersion": 1
   },
   {
@@ -116,7 +166,7 @@
     "tier": "premium",
     "safetyTag": "gentle",
     "assetName": "cat_come_here_touch_02.m4a",
-    "sortOrder": 12,
+    "sortOrder": 17,
     "contentVersion": 1
   },
   {
@@ -126,7 +176,7 @@
     "tier": "premium",
     "safetyTag": "gentle",
     "assetName": "cat_come_here_touch_03.m4a",
-    "sortOrder": 13,
+    "sortOrder": 18,
     "contentVersion": 1
   },
   {
@@ -136,7 +186,7 @@
     "tier": "premium",
     "safetyTag": "gentle",
     "assetName": "cat_come_here_this_way_01.m4a",
-    "sortOrder": 14,
+    "sortOrder": 19,
     "contentVersion": 1
   },
   {
@@ -146,7 +196,7 @@
     "tier": "premium",
     "safetyTag": "neutral",
     "assetName": "cat_come_here_sniff_this_01.m4a",
-    "sortOrder": 15,
+    "sortOrder": 20,
     "contentVersion": 1
   },
   {
@@ -156,7 +206,7 @@
     "tier": "free",
     "safetyTag": "neutral",
     "assetName": "cat_food_snack_time_01.m4a",
-    "sortOrder": 16,
+    "sortOrder": 21,
     "contentVersion": 1
   },
   {
@@ -166,7 +216,7 @@
     "tier": "premium",
     "safetyTag": "neutral",
     "assetName": "cat_food_dinner_ready_01.m4a",
-    "sortOrder": 17,
+    "sortOrder": 22,
     "contentVersion": 1
   },
   {
@@ -176,7 +226,57 @@
     "tier": "free",
     "safetyTag": "gentle",
     "assetName": "cat_play_play_with_me_01.m4a",
-    "sortOrder": 18,
+    "sortOrder": 23,
+    "contentVersion": 1
+  },
+  {
+    "id": "cozy_time",
+    "title": "Cozy Time",
+    "category": "Calm & Cozy",
+    "tier": "free",
+    "safetyTag": "gentle",
+    "assetName": "cat_calm_cozy_time_01.m4a",
+    "sortOrder": 24,
+    "contentVersion": 1
+  },
+  {
+    "id": "settle_in",
+    "title": "Settle In",
+    "category": "Calm & Cozy",
+    "tier": "premium",
+    "safetyTag": "gentle",
+    "assetName": "cat_calm_settle_in_01.m4a",
+    "sortOrder": 25,
+    "contentVersion": 1
+  },
+  {
+    "id": "soft_purrs",
+    "title": "Soft Purrs",
+    "category": "Calm & Cozy",
+    "tier": "premium",
+    "safetyTag": "gentle",
+    "assetName": "cat_calm_soft_purrs_01.m4a",
+    "sortOrder": 26,
+    "contentVersion": 1
+  },
+  {
+    "id": "easy_does_it",
+    "title": "Easy Does It",
+    "category": "Calm & Cozy",
+    "tier": "premium",
+    "safetyTag": "gentle",
+    "assetName": "cat_calm_easy_does_it_01.m4a",
+    "sortOrder": 27,
+    "contentVersion": 1
+  },
+  {
+    "id": "rest_with_me",
+    "title": "Rest With Me",
+    "category": "Calm & Cozy",
+    "tier": "premium",
+    "safetyTag": "gentle",
+    "assetName": "cat_calm_rest_with_me_01.m4a",
+    "sortOrder": 28,
     "contentVersion": 1
   },
   {
@@ -186,7 +286,7 @@
     "tier": "free",
     "safetyTag": "neutral",
     "assetName": "cat_curiosity_whats_that_01.m4a",
-    "sortOrder": 19,
+    "sortOrder": 29,
     "contentVersion": 1
   }
 ]

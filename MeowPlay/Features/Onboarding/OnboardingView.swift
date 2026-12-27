@@ -24,7 +24,7 @@ struct OnboardingView: View {
         OnboardingItem(
             mood: .wink,
             title: "Playful, Not Literal",
-            message: "Turn a phrase into a playful cat-sound choice. It is entertainment, not a real animal-language translation."
+            message: "Turn a phrase into a playful cat-sound choice, or record your cat and get a playful reading. It is entertainment, not a real animal-language translation."
         )
     ]
 
