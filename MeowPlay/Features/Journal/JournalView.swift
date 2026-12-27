@@ -9,13 +9,13 @@ struct JournalView: View {
     @State private var isShowingPaywall = false
 
     private var visiblePlaybacks: [PlaybackEntry] {
-        entitlements.hasPremium ? playbacks : Array(playbacks.prefix(7))
+        entitlements.unlocksAllSounds ? playbacks : Array(playbacks.prefix(7))
     }
 
     var body: some View {
         NavigationStack {
             List {
-                if entitlements.hasPremium && !reactions.isEmpty {
+                if entitlements.unlocksAllSounds && !reactions.isEmpty {
                     Section("Top responses") {
                         ForEach(topReactionCounts, id: \.reaction.id) { item in
                             Label {
@@ -48,7 +48,7 @@ struct JournalView: View {
                     }
                 }
 
-                if !entitlements.hasPremium {
+                if !entitlements.unlocksAllSounds {
                     Section {
                         Button("Unlock full history and response insights") {
                             isShowingPaywall = true

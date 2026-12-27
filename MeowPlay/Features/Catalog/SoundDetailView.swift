@@ -59,7 +59,7 @@ struct SoundDetailView: View {
                     .buttonStyle(.bordered)
 
                     Button {
-                        if entitlements.hasPremium {
+                        if entitlements.unlocksAllSounds {
                             isShowingPlaylistPicker = true
                         } else {
                             isShowingPaywall = true
@@ -169,7 +169,7 @@ struct SoundDetailView: View {
             saveContext()
             return
         }
-        if !entitlements.hasPremium && favorites.count >= 3 {
+        if !entitlements.unlocksAllSounds && favorites.count >= 3 {
             isShowingPaywall = true
             return
         }

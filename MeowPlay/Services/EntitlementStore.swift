@@ -19,11 +19,18 @@ final class EntitlementStore: ObservableObject {
     @Published private(set) var isLoading = false
     @Published var message: String?
 
+    /// True when the current build unlocks every sound and feature for everyone,
+    /// either through the all-free launch policy or a verified subscription.
+    var unlocksAllSounds: Bool {
+        allAccessFree || hasPremium
+    }
+
     var hasPremium: Bool {
         guard case .premium(let expiration) = accessState else { return false }
         return expiration > now()
     }
 
+    let allAccessFree: Bool
     private let client: SubscriptionClient
     private let defaults: UserDefaults
     private let now: () -> Date
@@ -34,11 +41,13 @@ final class EntitlementStore: ObservableObject {
     init(
         client: SubscriptionClient? = nil,
         defaults: UserDefaults = .standard,
-        now: @escaping () -> Date = Date.init
+        now: @escaping () -> Date = Date.init,
+        allAccessFree: Bool = AppConfiguration.allAccessFree
     ) {
         self.client = client ?? StoreKitSubscriptionClient()
         self.defaults = defaults
         self.now = now
+        self.allAccessFree = allAccessFree
         restoreValidSnapshot()
     }
 

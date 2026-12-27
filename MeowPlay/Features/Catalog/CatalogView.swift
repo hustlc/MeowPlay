@@ -38,7 +38,7 @@ struct CatalogView: View {
                         VStack(alignment: .leading, spacing: 18) {
                             safetyBanner
                             categoryPicker
-                            if successfulPlayCount >= 3 && !entitlements.hasPremium {
+                            if successfulPlayCount >= 3 && !entitlements.unlocksAllSounds {
                                 premiumBanner
                             }
                             soundGrid
@@ -86,7 +86,7 @@ struct CatalogView: View {
     }
 
     private func quickPlay(_ card: SoundCard) {
-        if card.isPremium && !entitlements.hasPremium {
+        if card.isPremium && !entitlements.unlocksAllSounds {
             isShowingPaywall = true
             return
         }
@@ -145,12 +145,12 @@ struct CatalogView: View {
             ForEach(filteredCards) { card in
                 SoundCardTile(
                     card: card,
-                    isLocked: card.isPremium && !entitlements.hasPremium,
+                    isLocked: card.isPremium && !entitlements.unlocksAllSounds,
                     isPlaying: audioPlayer.playingSoundID == card.id
                 ) {
                     quickPlay(card)
                 } onLongPress: {
-                    if card.isPremium && !entitlements.hasPremium {
+                    if card.isPremium && !entitlements.unlocksAllSounds {
                         isShowingPaywall = true
                     } else {
                         selectedCard = card

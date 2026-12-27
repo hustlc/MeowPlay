@@ -53,12 +53,12 @@ struct FavoritesView: View {
                                     ForEach(cards) { card in
                                         SoundCardTile(
                                             card: card,
-                                            isLocked: card.isPremium && !entitlements.hasPremium,
+                                            isLocked: card.isPremium && !entitlements.unlocksAllSounds,
                                             isPlaying: audioPlayer.playingSoundID == card.id
                                         ) {
                                             quickPlay(card)
                                         } onLongPress: {
-                                            if card.isPremium && !entitlements.hasPremium {
+                                            if card.isPremium && !entitlements.unlocksAllSounds {
                                                 isShowingPaywall = true
                                             } else {
                                                 selectedCard = card
@@ -108,7 +108,7 @@ struct FavoritesView: View {
     }
 
     private func quickPlay(_ card: SoundCard) {
-        if card.isPremium && !entitlements.hasPremium {
+        if card.isPremium && !entitlements.unlocksAllSounds {
             isShowingPaywall = true
             return
         }

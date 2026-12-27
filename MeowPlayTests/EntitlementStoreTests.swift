@@ -147,6 +147,37 @@ final class EntitlementStoreTests: XCTestCase {
 
         XCTAssertTrue(store.hasPremium)
     }
+
+    func testAllAccessFreeModeUnlocksEverythingWithoutSubscription() {
+        let store = EntitlementStore(defaults: defaults, allAccessFree: true)
+
+        XCTAssertTrue(store.unlocksAllSounds)
+        XCTAssertFalse(store.hasPremium)
+    }
+
+    func testPaidModeOnlyUnlocksWithVerifiedEntitlement() async {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let client = FakeSubscriptionClient()
+        let store = EntitlementStore(
+            client: client,
+            defaults: defaults,
+            now: { now },
+            allAccessFree: false
+        )
+
+        XCTAssertFalse(store.unlocksAllSounds)
+
+        client.entitlements = [
+            VerifiedEntitlement(
+                productID: AppConfiguration.annualProductID,
+                verifiedAt: now,
+                accessUntil: now.addingTimeInterval(3_600)
+            )
+        ]
+        await store.refreshEntitlements()
+
+        XCTAssertTrue(store.unlocksAllSounds)
+    }
 }
 
 private enum FakeError: Error {

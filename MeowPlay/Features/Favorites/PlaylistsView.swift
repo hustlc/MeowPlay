@@ -15,7 +15,7 @@ struct PlaylistsView: View {
 
     var body: some View {
         List {
-            if !entitlements.hasPremium {
+            if !entitlements.unlocksAllSounds {
                 Section {
                     ContentUnavailableView(
                         "Premium playlists",
@@ -65,7 +65,7 @@ struct PlaylistsView: View {
         }
         .listStyle(.insetGrouped)
         .toolbar {
-            if entitlements.hasPremium {
+            if entitlements.unlocksAllSounds {
                 ToolbarItem(placement: .primaryAction) {
                     Button {
                         isCreatingPlaylist = true

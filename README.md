@@ -1,12 +1,12 @@
 # MeowPlay
 
-An iOS 17 SwiftUI app for playful, clearly non-literal cat-sound interactions. The iPhone app is the primary product; the Cloudflare Pages site now carries only release information, legal pages, and support. The browser soundboard was retired on 2026-12-26 and archived under `Archive/LegalSite-Play-v1/`. The app is offline-first, has no account system, requests no sensitive permissions, and uses StoreKit 2 for Premium access.
+An iOS 17 SwiftUI app for playful, clearly non-literal cat-sound interactions. The iPhone app is the primary product; the Cloudflare Pages site now carries only release information, legal pages, and support. The browser soundboard was retired on 2026-12-26 and archived under `Archive/LegalSite-Play-v1/`. The app is offline-first, has no account system, requests no sensitive permissions, and ships in **all-free mode**: every sound and feature is unlocked with no subscription paywall (`AppConfiguration.allAccessFree = true`). The StoreKit 2 subscription code is kept dormant behind that flag for a possible future paid tier.
 
 ## Requirements
 
 - macOS with Xcode 15.3 or newer
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen)
-- An Apple Developer account for device and subscription testing
+- An Apple Developer account for device distribution and App Store submission
 - A GitHub or other supported Git repository for Xcode Cloud
 
 ## Open the project
@@ -45,11 +45,11 @@ Before release, run:
 
 For staged web-audio capture on Windows, see [`Docs/录音工作流.md`](Docs/录音工作流.md) and [`Scripts/Capture-WebAudio.ps1`](Scripts/Capture-WebAudio.ps1). Raw captures stay under `codex-cat-audio-stage/CapturedWebAudio/` until source rights and cat-safety review are complete.
 
-`Docs/Audio-Rights-Register.csv` tracks the catalog outputs and their source status. The current launch catalog contains 19 playable sounds, including six free sounds; the remaining template rows are reserved for future sound packs and are not part of this release.
+`Docs/Audio-Rights-Register.csv` tracks the catalog outputs and their source status. The current launch catalog contains 19 playable sounds, all free to play in the all-free launch build; the remaining template rows are reserved for future sound packs and are not part of this release.
 
-## StoreKit setup
+## StoreKit setup (dormant in all-free mode)
 
-Create one auto-renewable subscription group in App Store Connect with these product identifiers:
+The launch build does not load StoreKit products, show a paywall, or require any in-app purchase. App Store Connect needs no subscription products for v1. If a paid tier is introduced later, set `AppConfiguration.allAccessFree` to `false` and create one auto-renewable subscription group in App Store Connect with these product identifiers:
 
 - `com.meowplay.premium.monthly` — US$4.99/month, no trial
 - `com.meowplay.premium.annual` — US$29.99/year, 7-day introductory trial
@@ -64,11 +64,7 @@ language. Input stays on the device; no speech, microphone, network, or AI
 service is required. The result card and onboarding both state that this is
 keyword matching for entertainment, not a translation product.
 
-Free users are matched against the free library first, so a suggested result is
-normally playable. When a phrase maps to a Premium-only sound, the result shows a
-lock and opens the subscription sheet instead of playing. Translator playback
-uses the same low-volume acknowledgement, five-second cooldown, and local journal
-recording as the sound library.
+In all-free mode every suggested result is playable; the earlier free-first matching and lock behavior is only used if the subscription gate is turned back on later. Translator playback uses the same low-volume acknowledgement, five-second cooldown, and local journal recording as the sound library.
 
 ## Release blockers
 

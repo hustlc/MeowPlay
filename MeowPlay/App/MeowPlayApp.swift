@@ -16,11 +16,15 @@ struct MeowPlayApp: App {
                 .environmentObject(catalog)
                 .environmentObject(audioPlayer)
                 .environmentObject(entitlements)
-                .task { await entitlements.start() }
+                .task {
+                    if !AppConfiguration.allAccessFree {
+                        await entitlements.start()
+                    }
+                }
                 .onChange(of: scenePhase) { _, phase in
                     if phase != .active {
                         audioPlayer.stop()
-                    } else {
+                    } else if !AppConfiguration.allAccessFree {
                         Task { await entitlements.refreshEntitlements() }
                     }
                 }

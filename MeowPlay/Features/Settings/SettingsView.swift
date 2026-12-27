@@ -8,23 +8,28 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("Premium") {
+                Section("Plan") {
                     HStack {
-                        Label(entitlements.hasPremium ? "Premium active" : "Free plan", systemImage: entitlements.hasPremium ? "checkmark.seal.fill" : "pawprint.fill")
+                        Label(planTitle, systemImage: planIcon)
                         Spacer()
-                        if entitlements.isLoading { ProgressView() }
+                        if entitlements.isLoading && !entitlements.allAccessFree { ProgressView() }
                     }
 
-                    if !entitlements.hasPremium {
-                        Button("See Premium options") { isShowingPaywall = true }
+                    if entitlements.allAccessFree {
+                        Text("Every sound and feature is free. No subscriptions, no ads, no account. If MeowPlay makes you smile, voluntary tips are welcome on the support page.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                        Link("Support MeowPlay", destination: AppConfiguration.supportURL)
+                    } else {
+                        if !entitlements.hasPremium {
+                            Button("See Premium options") { isShowingPaywall = true }
+                        }
+                        Button("Restore Purchases") {
+                            Task { await entitlements.restorePurchases() }
+                        }
+                        .disabled(entitlements.isLoading)
+                        Link("Manage Subscription", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
                     }
-
-                    Button("Restore Purchases") {
-                        Task { await entitlements.restorePurchases() }
-                    }
-                    .disabled(entitlements.isLoading)
-
-                    Link("Manage Subscription", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
                 }
 
                 Section("About your data") {
@@ -59,6 +64,16 @@ struct SettingsView: View {
                 Text(entitlements.message ?? "")
             }
         }
+    }
+
+    private var planTitle: String {
+        if entitlements.allAccessFree { return "Every sound is free" }
+        return entitlements.hasPremium ? "Premium active" : "Free plan"
+    }
+
+    private var planIcon: String {
+        if entitlements.allAccessFree { return "heart.fill" }
+        return entitlements.hasPremium ? "checkmark.seal.fill" : "pawprint.fill"
     }
 
     private var appVersion: String {

@@ -114,7 +114,7 @@ struct PhraseTranslatorView: View {
                     .accessibilityLabel(playButtonLabel(for: translation.card))
                     .accessibilityHint("Plays once and never loops")
                 }
-                if translation.card.isPremium && !entitlements.hasPremium {
+                if translation.card.isPremium && !entitlements.unlocksAllSounds {
                     Label("Premium sound. Unlock MeowPlay Premium to play this result.", systemImage: "lock.fill")
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -155,7 +155,7 @@ struct PhraseTranslatorView: View {
         translation = translator.translate(
             phrase,
             cards: catalog.cards,
-            prefersFreeCards: !entitlements.hasPremium
+            prefersFreeCards: !entitlements.unlocksAllSounds
         )
     }
 
@@ -165,7 +165,7 @@ struct PhraseTranslatorView: View {
             audioPlayer.stop()
         } else if audioPlayer.cooldownSoundID == translation.card.id {
             return
-        } else if translation.card.isPremium && !entitlements.hasPremium {
+        } else if translation.card.isPremium && !entitlements.unlocksAllSounds {
             isShowingPaywall = true
         } else if didAcknowledgeSafety {
             playTranslation()
@@ -178,14 +178,14 @@ struct PhraseTranslatorView: View {
         if audioPlayer.playingSoundID == card.id {
             return "stop.fill"
         }
-        return card.isPremium && !entitlements.hasPremium ? "lock.fill" : "play.fill"
+        return card.isPremium && !entitlements.unlocksAllSounds ? "lock.fill" : "play.fill"
     }
 
     private func playButtonLabel(for card: SoundCard) -> String {
         if audioPlayer.playingSoundID == card.id {
             return "Stop sound"
         }
-        return card.isPremium && !entitlements.hasPremium
+        return card.isPremium && !entitlements.unlocksAllSounds
             ? "Unlock Premium to play sound"
             : "Play cat sound"
     }
