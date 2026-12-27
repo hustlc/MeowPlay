@@ -1,6 +1,21 @@
 # 项目交接记录
 
-更新日期：2026-12-25（Asia/Shanghai）
+更新日期：2026-12-28（Asia/Shanghai）
+
+> **当前状态速览（2026-12-28 07:35 Asia/Shanghai）** — 给新会话/新接手人的一页纸。完整历史见下方各日期小节，最新记录在文件末尾。
+
+## 当前状态一页纸（2026-12-28）
+
+- **项目**：`D:\Synology-Codex\cat-sounds-ios`（GitHub `hustlc/MeowPlay`，iOS 17+，SwiftUI/SwiftData，XcodeGen + GitHub Actions `ios-build.yml` 无 Mac 构建；Windows 上 Sideloadly 自签装真机）。
+- **最新提交**：`06a307a`（HANDOFF 记录），代码提交 `6cdb11d`；CI run `52134009721` 全绿：72 个单元测试 0 失败、TEST SUCCEEDED、artifact `MeowPlay-unsigned-ipa`（id `17985263594`）。
+- **真机包**：`codex-cat-audio-stage/ipa-p2y/MeowPlay-recording-unit.ipa`（3,969,340 字节，MD5 `3195f788549885720b9066fe5cdd1c39`），Sideloadly 安装 `installations.id=7` / `stored_files.id=4`（2026-12-28 00:11），bundle `com.meowplay.app.3L2SQ63ZBS`（team `3L2SQ63ZBS`，免费账号 7 天有效，到期前用 Sideloadly 重签即可）。
+- **版本形态**：全免费（`AppConfiguration.allAccessFree = true`）；29 张卡 / 8 个分类全部有内容 / 8 张免费卡；Greeting 与 Calm & Cozy 由 Wikimedia Commons + Freesound 的 CC0 / Public domain / CC BY 4.0（PantheraLeo1359531，3 条）素材补齐，署名在 Settings › Sound credits 与官网 Support；Cat Translator 双向，Cat → Human 为**录音单元**（AVAudioRecorder 10 秒上限、50ms 计量帧、本地节奏/响度特征 → 娱乐化人话 + 1–5 话痨等级 + 建议回复 + 可回放；临时文件 `meowplay-cat-note.m4a`，不上传；`NSMicrophoneUsageDescription` 已写入 `project.yml`；原打字/点按 chip 收进折叠备选）。
+- **官网**：`https://meowplay-official.pages.dev/`（`/privacy`、`/terms`、`/support`）；仓库已接 Cloudflare Pages Git 集成，push 即自动部署，无需本地 wrangler。
+- **关键文档**：`Docs/App-Store-Metadata.md`（提审元数据、Review notes、截图序列）、`Docs/Mac-Xcode-Release-Runbook.md`、`Docs/上架方案-美国区-v1.md`、`Docs/Audio-Rights-Register.csv`（10 条新素材 confirmed）、`Docs/音频准备说明.md`、`README.md`。
+- **待用户在真机确认**：① 8 个分类 chip 与 10 条新声音；② Cat → Human 录音（首次会弹系统麦克风授权框，需点 Allow）、结果卡、录音回放、Suggested reply；③ Settings › Sound credits 署名与 Privacy / Terms 新录音说明。
+- **下一步（上架老兵 / 上架路线）**：注册付费 Apple Developer Program（US$99/年；当前只有免费账号自签）→ 在 `project.yml` 填 `DEVELOPMENT_TEAM`、`ios-release.yml` 固定 `macos-26` → App Store Connect 建记录、App 隐私标签（麦克风用途 + 无数据收集）、截图（含 Cat Translator 第 6 张，必须从当前构建截取）、提交审核；无需 IAP / 测试账号 / 登录。
+- **已知小尾巴**：仓库根有未跟踪的 `@AutomationLog.txt`（uiautomation 产物，未提交未删）；`ipa-p2x/MeowPlay-details-update.ipa` 与 `ipa-p2y/MeowPlay-recording-unit.ipa` 为同内容副本用于 Sideloadly 识别新包；`MeowPlay/Resources/Audio/` 含 2 个未被目录引用的遗留 m4a（`cat_affection_cuddle_02/03`）。
+- **以下 2026-12-25 起的旧「本次停止点 / 尚未完成」为历史记录，不代表当前状态；最新完整记录见文件末尾。**
 
 ## 本次停止点
 
