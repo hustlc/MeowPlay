@@ -186,3 +186,5 @@ codex -C "D:\Synology-Codex\cat-sounds-ios" --sandbox danger-full-access --ask-f
 - **测试**：`EntitlementStoreTests` 新增 2 条（全免费模式无订阅即解锁；关闭全免费时仅验证过的权益解锁），合计 25 条。
 - **吉祥物改稿**：`Docs/视觉方案-v1.md` 吉祥物改为 **银渐层英国短毛猫「Sugar / 糖霜」**（以用户家的猫为原型）：圆脸圆腮、小圆耳、铜金圆眼 + 深色眼线、砖粉鼻、白底银灰毛尖渐变（毛尖 `#A7A6B0`、毛底 `#F7F4EF`、眼 `#E3A33C`、粉 `#F4A9B8`），8 个表情保留；打赏文案改为 "Buy Sugar a salmon treat"。色板仍为草莓奶昔（主色 `#FF6F91`）。
 - **CI 调整**：`ios-build.yml` 默认 runner 回退 `macos-15`（`macos-26` 排队 15 分钟自动取消，见上条）。
+- **验证结果（2026-12-27）**：`096a370` 的 push 触发的 run #11（macos-15，<https://github.com/hustlc/MeowPlay/actions/runs/52041718710>）**全绿**：构建成功、25 个单元测试 0 失败（含新增 2 条全免费权益测试）、未签名 IPA 构建与 artifact 上传成功。LegalSite 已用 wrangler 重新部署并线上核实（`/terms` 显示 "Free access and voluntary tips" + Effective date December 27, 2026；`/privacy` 显示 "Purchases and tips"；首页 "Every sound and feature will be free"）；Cloudflare Pages 对 `.html` 路径 308 跳转到无后缀路径属正常。
+- 待办：按 `Docs/视觉方案-v1.md` 做 P1（银渐层 Sugar 吉祥物 + 草莓奶昔主题）；打赏 IAP 未实现（当前仅官网 Ko-fi 自愿打赏，可在后续决定是否加应用内消耗型打赏）；重新下载 run #11 的 `MeowPlay-unsigned-ipa` 用 Sideloadly 重签即可在真机体验「全免费 + 单击即播」。
