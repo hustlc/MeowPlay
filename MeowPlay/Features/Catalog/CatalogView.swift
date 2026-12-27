@@ -24,6 +24,12 @@ struct CatalogView: View {
         }
     }
 
+    /// Only categories that actually ship sounds get a filter chip, so no chip opens an empty grid.
+    private var availableCategories: [SoundCategory] {
+        let present = Set(catalog.cards.map(\.category))
+        return SoundCategory.allCases.filter { present.contains($0) }
+    }
+
     var body: some View {
         NavigationStack {
             ZStack {
@@ -35,6 +41,7 @@ struct CatalogView: View {
                         ScrollView {
                             VStack(alignment: .leading, spacing: 18) {
                                 welcomeHeader
+                                tipCard
                                 safetyBanner
                                 categoryPicker
                                 if successfulPlayCount >= 3 && !entitlements.unlocksAllSounds {
@@ -49,6 +56,11 @@ struct CatalogView: View {
             }
             .navigationTitle("Cat Sounds")
             .searchable(text: $searchText, prompt: "Search playful intents")
+            .onChange(of: availableCategories) { _, categories in
+                if let selectedCategory, !categories.contains(selectedCategory) {
+                    self.selectedCategory = nil
+                }
+            }
             .sheet(item: $selectedCard) { card in
                 SoundDetailView(card: card)
                 .presentationDetents([.medium, .large])
@@ -134,6 +146,50 @@ struct CatalogView: View {
         .padding(.horizontal)
     }
 
+    /// Prominent, optional tip entry on the home screen. Copy stays factual:
+    /// no prices, no purchase wording, and it never hints at unlocking anything.
+    @ViewBuilder
+    private var tipCard: some View {
+        if entitlements.allAccessFree {
+            Link(destination: AppConfiguration.supportURL) {
+                HStack(spacing: 12) {
+                    CatMascotView(mood: .eating, size: 52)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Buy Sugar a salmon treat")
+                            .font(MeowTheme.font(16, .bold))
+                            .foregroundStyle(MeowTheme.textPrimary)
+                        Text("MeowPlay is free. Tips are optional, unlock nothing, and just keep Sugar in salmon.")
+                            .font(MeowTheme.captionFont)
+                            .foregroundStyle(MeowTheme.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .multilineTextAlignment(.leading)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "arrow.up.right.circle.fill")
+                        .font(.system(size: 24, weight: .semibold))
+                        .foregroundStyle(MeowTheme.roseInk)
+                        .accessibilityHidden(true)
+                }
+                .padding(14)
+                .background {
+                    RoundedRectangle(cornerRadius: MeowTheme.cardRadius, style: .continuous)
+                        .fill(MeowTheme.butter.opacity(0.22))
+                }
+                .overlay {
+                    RoundedRectangle(cornerRadius: MeowTheme.cardRadius, style: .continuous)
+                        .stroke(MeowTheme.butter.opacity(0.6), lineWidth: 1)
+                }
+                .shadow(color: MeowTheme.butter.opacity(0.18), radius: 10, x: 0, y: 4)
+                .contentShape(RoundedRectangle(cornerRadius: MeowTheme.cardRadius, style: .continuous))
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Buy Sugar a salmon treat. Tips are optional and unlock nothing. Opens the MeowPlay support page.")
+            .accessibilityAddTraits(.isLink)
+        }
+    }
+
     private var safetyBanner: some View {
         Label("Start at low volume. Stop if your cat moves away or seems uncomfortable.", systemImage: "speaker.wave.1.fill")
             .font(MeowTheme.captionFont)
@@ -150,7 +206,7 @@ struct CatalogView: View {
                 CategoryChip(title: "All", systemImage: "square.grid.2x2.fill", isSelected: selectedCategory == nil) {
                     selectedCategory = nil
                 }
-                ForEach(SoundCategory.allCases) { category in
+                ForEach(availableCategories) { category in
                     CategoryChip(title: category.rawValue, systemImage: category.systemImage, isSelected: selectedCategory == category) {
                         selectedCategory = category
                     }

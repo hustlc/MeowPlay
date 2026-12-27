@@ -39,7 +39,11 @@ The `.xcodeproj` is generated and intentionally ignored. `project.yml` is the so
 
 ## Voluntary tips (external, not IAP)
 
-All sounds are free and the submitted build has no StoreKit products. Optional tips live on the official website (`https://meowplay-official.pages.dev/support`, handled by Ko-fi) and are linked from Settings, support, and legal pages; the links open Safari. Tips are voluntary, are not a purchase, and do not unlock any content or features. Keep that wording and never show a price inside the app. See `Docs/北美变现与打赏方案.md` for revenue options and red lines.
+All sounds are free and the submitted build has no StoreKit products. Optional tips live on the official website (`https://meowplay-official.pages.dev/support`, handled by Ko-fi) and are linked from the tip card at the top of the home screen, Settings, support, and legal pages; the links open Safari. Tips are voluntary, are not a purchase, and do not unlock any content or features. Keep that wording and never show a price inside the app. See `Docs/北美变现与打赏方案.md` for revenue options and red lines.
+
+## Home catalog
+
+The category filter chips are derived from the sounds that actually ship (`availableCategories` in `CatalogView`), so every chip opens a non-empty grid. `SoundCategory` still defines the full intent set, but categories without cards — currently Greeting and Calm & Cozy — are hidden until sounds exist for them.
 
 ## Audio handoff
 
@@ -68,11 +72,12 @@ The in-app price is always read from StoreKit; it is never hard-coded. Complete 
 
 ## Cat Translator
 
-The native app includes a local `Cat Translator (for fun only)` tab. It maps common words and
-phrases to a playful sound-card choice without claiming to translate animal
-language. Input stays on the device; no speech, microphone, network, or AI
-service is required. The result card and onboarding both state that this is
-keyword matching for entertainment, not a translation product.
+The native app includes a local `Cat Translator (for fun only)` tab with two directions, neither of which claims to translate animal language. Everything runs on device with keyword matching: no speech recognition, microphone, network, or AI service.
+
+- **Human → Cat** (`PhraseTranslator`): maps common words and phrases to a playful sound-card choice.
+- **Cat → Human** (`CatSpeechTranslator`): the user types their cat's sounds or taps sound chips (`Meow`, `Mrrp`, `Purr`, `Ekekek`, `Hiss`, `Yowl`, also in Chinese such as `喵`, `呼噜`, `嗷`). It returns a humorous human phrase, a 1–5 chatterbox level, and an optional suggested reply card already in the library. Unknown input is labelled "Certified cat monologue" instead of pretending to understand.
+
+The result cards and onboarding state that this is keyword matching for entertainment, not a translation product ("Keyword matching only. Entertainment, not real translation.").
 
 In all-free mode every suggested result is playable; the earlier free-first matching and lock behavior is only used if the subscription gate is turned back on later. Translator playback uses the same low-volume acknowledgement, five-second cooldown, and local journal recording as the sound library.
 
