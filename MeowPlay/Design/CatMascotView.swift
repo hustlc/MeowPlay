@@ -271,7 +271,7 @@ struct CatMascotView: View {
     }
 
     private func drawOpenEye(
-        in context: inout GraphicsContext,
+        _ context: inout GraphicsContext,
         at c: CGPoint,
         eyeWidth: CGFloat,
         eyeHeight: CGFloat,
@@ -328,7 +328,7 @@ struct CatMascotView: View {
         context.stroke(eyePath, with: .color(Self.ink), lineWidth: 1.8)
     }
 
-    private func drawHappyEye(in context: inout GraphicsContext, at c: CGPoint) {
+    private func drawHappyEye(_ context: inout GraphicsContext, at c: CGPoint) {
         var path = Path()
         path.move(to: CGPoint(x: c.x - 5.6, y: c.y + 1.8))
         path.addQuadCurve(
@@ -342,7 +342,7 @@ struct CatMascotView: View {
         )
     }
 
-    private func drawHeart(in context: inout GraphicsContext, in rect: CGRect) {
+    private func drawHeart(_ context: inout GraphicsContext, in rect: CGRect) {
         let w = rect.width
         let h = rect.height
         var path = Path()
@@ -417,7 +417,7 @@ struct CatMascotView: View {
         }
     }
 
-    private func drawSmile(in context: inout GraphicsContext, smirk: Bool = false) {
+    private func drawSmile(_ context: inout GraphicsContext, smirk: Bool = false) {
         var path = Path()
         path.move(to: CGPoint(x: 50, y: 62.5))
         path.addLine(to: CGPoint(x: 50, y: 65.5))
