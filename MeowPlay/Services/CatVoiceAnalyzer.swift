@@ -116,8 +116,8 @@ struct CatVoiceAnalyzer {
         guard features.burstCount > 0 else {
             return CatSpeechTranslation(
                 speech: speech,
-                tone: "Silent treatment",
                 meaning: "Not a single meow was detected. In cat, silence is also a statement.",
+                tone: "Silent treatment",
                 chatterLevel: 1,
                 replyCategory: nil
             )
@@ -175,8 +175,8 @@ struct CatVoiceAnalyzer {
         let level = features.duration >= 6 ? min(5, baseLevel + 1) : baseLevel
         return CatSpeechTranslation(
             speech: speech,
-            tone: tone,
             meaning: meaning,
+            tone: tone,
             chatterLevel: max(1, level),
             replyCategory: replyCategory
         )
