@@ -1,12 +1,17 @@
 # Mac/Xcode Release Runbook
 
+> **2026-12-28 现状（v1 全免费）**：`AppConfiguration.allAccessFree = true`，全部 29 条声音与功能免费，包内不加载 StoreKit 商品、付费墙不可达；**App Store Connect 不建任何内购/订阅商品**，v1 只需 Free Apps 协议。App 有麦克风权限（Cat → Human 录音，本机处理不上传），`PrivacyInfo.xcprivacy` 已含 `NSPrivacyAccessedAPICategoryUserDefaults`。
+> 发布链路已落盘：`.github/workflows/ios-release.yml` + `ci/ExportOptions.plist`（macos-26 / Xcode 26 / Admin API Key 自动签名 / archive → export → validate → upload），逐步骤操作见 **`Docs/ASC-提审操作手册.md`**。
+> 下文「StoreKit Local Test」「App Store Connect Products」「订阅商品」等段落属订阅时代备选，v1 不适用；以 `Docs/App-Store-Metadata.md`、`Docs/App-Store-Submission.md` 与 `README.md` 为准。
+
 This project is ready for Mac-side build, StoreKit testing, and App Store Connect setup. The Windows-side release asset check currently passes.
 
 ## Current Release Shape
 
-- Catalog: 29 playable sounds across 8 intents.
+- Catalog: 29 playable sounds across 8 intents (all free in v1).
 - Free sounds: 8.
-- Premium sounds: 21 (all unlocked in all-free mode).
+- Premium sounds: 21 (dormant; all unlocked because `allAccessFree = true`).
+- Release pipeline: `.github/workflows/ios-release.yml` (manual dispatch or `v*` tag), secrets `ASC_KEY_ID` / `ASC_ISSUER_ID` / `ASC_KEY_P8_B64`, variable `APPLE_TEAM_ID`.
 - Legal site: https://meowplay-official.pages.dev/
 - Privacy: https://meowplay-official.pages.dev/privacy
 - Terms: https://meowplay-official.pages.dev/terms
@@ -89,9 +94,9 @@ If the named simulator is unavailable, list installed devices:
 xcrun simctl list devices available
 ```
 
-## StoreKit Local Test
+## StoreKit Local Test (dormant in v1 — not part of submission)
 
-`project.yml` attaches `MeowPlay/StoreKit/MeowPlay.storekit` to the scheme. In Xcode:
+`project.yml` attaches `MeowPlay/StoreKit/MeowPlay.storekit` to the scheme. In v1 (`allAccessFree = true`) the paywall is unreachable and no StoreKit products are loaded, so skip this section unless `allAccessFree` is flipped back to `false`. In Xcode:
 
 1. Select the MeowPlay scheme.
 2. Confirm StoreKit Configuration is `MeowPlay.storekit`.
@@ -101,9 +106,9 @@ xcrun simctl list devices available
 6. Test annual 7-day trial eligibility.
 7. Test purchase, cancellation, expiration, billing retry, refund/revocation, pending approval, and Restore Purchases in StoreKit Transaction Manager.
 
-## App Store Connect Products
+## App Store Connect Products (none in v1)
 
-Create one auto-renewable subscription group:
+v1 is fully free with no in-app purchases or subscriptions: do **not** create the `com.meowplay.premium.*` products in App Store Connect, and do not attach any in-app purchase to the first submission. The identifiers below are kept only for a future paid tier (`allAccessFree = false`):
 
 - Group name: `MeowPlay Premium`
 - Monthly product ID: `com.meowplay.premium.monthly`
@@ -159,10 +164,10 @@ Before submission, verify this with Xcode's privacy report and the final depende
 - Dark mode.
 - Legal links open the deployed Cloudflare Pages site.
 
-## Current Known Blockers
+## Current Known Blockers (v1, 2026-12-28)
 
 - Xcode cannot run locally on Windows. Real compilation and unit-test results now come from `.github/workflows/ios-build.yml` on a GitHub-hosted macOS runner; check the Actions tab before release.
-- `project.yml` still has an empty `DEVELOPMENT_TEAM`.
-- Bundle ID `com.meowplay.app` must be reserved or replaced in App Store Connect.
-- App Store screenshots still need to be captured from a real Xcode build.
-- First subscriptions must be attached to the app version submission in App Store Connect.
+- Paid Apple Developer Program membership not enrolled yet; `project.yml` keeps `DEVELOPMENT_TEAM` empty on purpose and `.github/workflows/ios-release.yml` injects the team ID and build number in CI.
+- Repository secrets/variables (`ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8_B64`, `APPLE_TEAM_ID`) not set yet; `ios-release.yml` has never run.
+- App Store screenshots (6.9-inch, captured from the submitted build) not captured yet.
+- No in-app purchases or subscriptions in v1 — no ASC products to configure.

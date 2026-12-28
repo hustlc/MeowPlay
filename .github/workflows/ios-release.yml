@@ -1,0 +1,194 @@
+name: iOS Release Upload (App Store Connect)
+
+# Signed archive -> export -> validate -> upload to App Store Connect.
+# Runs on workflow_dispatch (manual) or on a v* tag push.
+# Required repository configuration (Settings -> Secrets and variables -> Actions):
+#   Secrets:   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_B64
+#   Variables: APPLE_TEAM_ID
+# The App Store Connect API key must have the Admin role (App Manager cannot create the
+# cloud-managed Apple Distribution certificate used by automatic signing).
+# See Docs/ASC-提审操作手册.md for the full step-by-step setup.
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: "CFBundleVersion to use. Leave empty to use the workflow run number."
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: "Dry run: archive + export the signed IPA only; skip App Store validation and upload."
+        required: false
+        default: false
+        type: boolean
+      runner:
+        description: "GitHub-hosted macOS runner label (macos-26 is required for App Store Connect uploads; macos-15 only as a last resort)."
+        required: false
+        default: macos-26
+        type: string
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Archive, export and upload to App Store Connect
+    runs-on: ${{ inputs.runner || 'macos-26' }}
+    timeout-minutes: 90
+    environment: app-store
+    env:
+      APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+      BUILD_NUMBER: ${{ inputs.build_number || github.run_number }}
+      DRY_RUN_INPUT: ${{ inputs.dry_run }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check release configuration
+        run: |
+          missing=0
+          if [ -z "$APPLE_TEAM_ID" ]; then echo "::error::Variable APPLE_TEAM_ID is not set (Variables tab, not Secrets)."; missing=1; fi
+          if [ -z "$ASC_KEY_ID" ]; then echo "::error::Secret ASC_KEY_ID is not set."; missing=1; fi
+          if [ -z "$ASC_ISSUER_ID" ]; then echo "::error::Secret ASC_ISSUER_ID is not set."; missing=1; fi
+          if [ -z "$ASC_KEY_P8_B64" ]; then echo "::error::Secret ASC_KEY_P8_B64 is not set."; missing=1; fi
+          [ "$missing" -eq 0 ] || exit 1
+          echo "Team ID: $APPLE_TEAM_ID"
+          echo "API Key ID: $ASC_KEY_ID"
+          echo "Build number: $BUILD_NUMBER"
+          echo "Dry run: $DRY_RUN_INPUT"
+
+      - name: Select Xcode 26
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          XCODE_APP=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1 || true)
+          if [ -z "$XCODE_APP" ]; then
+            echo "::error::No Xcode 26.x found on this runner. App Store Connect uploads require Xcode 26 / iOS 26 SDK."
+            ls -d /Applications/Xcode*.app || true
+            exit 1
+          fi
+          echo "Selecting $XCODE_APP"
+          sudo xcode-select -s "$XCODE_APP/Contents/Developer"
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Install App Store Connect API key
+        run: |
+          set -euo pipefail
+          KEY_DIR="$HOME/.appstoreconnect/private_keys"
+          mkdir -p "$KEY_DIR"
+          printf '%s' "$ASC_KEY_P8_B64" | tr -d '\r\n ' | python3 -c 'import base64,sys; sys.stdout.buffer.write(base64.b64decode(sys.stdin.read()))' > "$KEY_DIR/AuthKey_${ASC_KEY_ID}.p8"
+          chmod 600 "$KEY_DIR/AuthKey_${ASC_KEY_ID}.p8"
+          test -s "$KEY_DIR/AuthKey_${ASC_KEY_ID}.p8"
+          echo "API key installed for Key ID ${ASC_KEY_ID}"
+
+      - name: Apply team ID and build number, generate Xcode project
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re, pathlib
+          team = os.environ['APPLE_TEAM_ID']
+          build = os.environ['BUILD_NUMBER']
+          path = pathlib.Path('project.yml')
+          text = path.read_text(encoding='utf-8')
+          text, n_team = re.subn(r'DEVELOPMENT_TEAM: ""', f'DEVELOPMENT_TEAM: "{team}"', text, count=1)
+          text, n_build = re.subn(r'CURRENT_PROJECT_VERSION: "1"', f'CURRENT_PROJECT_VERSION: "{build}"', text, count=1)
+          if n_team != 1 or n_build != 1:
+              raise SystemExit(f'project.yml patch failed: team={n_team} build={n_build}')
+          path.write_text(text, encoding='utf-8')
+          print(f'project.yml: DEVELOPMENT_TEAM={team}, CURRENT_PROJECT_VERSION={build}')
+          PY
+          xcodegen generate
+
+      - name: Archive (Release, signed, automatic signing via API key)
+        run: |
+          set -euo pipefail
+          KEY_PATH="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          xcodebuild archive \
+            -project MeowPlay.xcodeproj \
+            -scheme MeowPlay \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/MeowPlay.xcarchive \
+            -resultBundlePath build/Archive.xcresult \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            CODE_SIGN_STYLE=Automatic \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Export App Store IPA
+        run: |
+          set -euo pipefail
+          KEY_PATH="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          sed "s/__TEAM_ID__/${APPLE_TEAM_ID}/" ci/ExportOptions.plist > build/ExportOptions.plist
+          xcodebuild -exportArchive \
+            -archivePath build/MeowPlay.xcarchive \
+            -exportOptionsPlist build/ExportOptions.plist \
+            -exportPath build/export \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          IPA="build/export/MeowPlay.ipa"
+          test -f "$IPA" || { echo "::error::MeowPlay.ipa was not produced"; ls -la build/export || true; exit 1; }
+          ls -la build/export
+          shasum -a 256 "$IPA"
+
+      - name: Validate with App Store Connect
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          set -euo pipefail
+          xcrun altool --validate-app \
+            -f build/export/MeowPlay.ipa \
+            -t ios \
+            --apiKey "$ASC_KEY_ID" \
+            --apiIssuer "$ASC_ISSUER_ID" \
+            --output-format json
+
+      - name: Upload to App Store Connect
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          set -euo pipefail
+          xcrun altool --upload-app \
+            -f build/export/MeowPlay.ipa \
+            -t ios \
+            --apiKey "$ASC_KEY_ID" \
+            --apiIssuer "$ASC_ISSUER_ID" \
+            --output-format json
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeowPlay-appstore-ipa
+          path: build/export/MeowPlay.ipa
+          if-no-files-found: error
+
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-diagnostics
+          path: |
+            build/Archive.xcresult
+            build/ExportOptions.plist
+          if-no-files-found: ignore
