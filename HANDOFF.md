@@ -269,3 +269,13 @@ codex -C "D:\Synology-Codex\cat-sounds-ios" --sandbox danger-full-access --ask-f
 - GitHub Release `android-trial-1`（https://github.com/hustlc/MeowPlay/releases/tag/android-trial-1）挂了 `MeowPlay-android-trial.apk`（19,754,804 字节，asset id `957735807`，state uploaded，来自 run `52203471871` / commit `f36ca21` 的 artifact），朋友点链接即可直接下载 APK，无需解压；以后再出包可覆盖同一 release 的 asset 保持链接不变。
 - 仓库订阅已通过 API 设为 `ignored=true`（`PUT /repos/hustlc/MeowPlay/subscription`），后续 push / Actions 不再发邮件；已发出的邮件无法撤回，可在 Gmail 用 `from:notifications@github.com` 过滤归档。
 - 结论重申：不买 $99 付费开发者，大陆普通 iPhone 用户没有"点一下就能装"的正规渠道（免费 Apple ID 自签需每人电脑 + 7 天重签；TestFlight / Ad Hoc 均需付费账号）；零成本 iPhone 体验只剩网页/PWA 链接一条路（未做，用户已选安卓原生路线）。
+
+### 2026-12-28 深夜：大陆安卓应用市场上架准备（release 签名 + 隐私合规）
+
+- **release 签名**：Python cryptography 生成 RSA 4096 / 30 年自签证书的 PKCS12 keystore `android/keystore/meowplay-release.p12`（alias `meowplay`），口令在本目录 `keystore.properties`；`android/keystore/` 已加 `.gitignore`。指纹（备案/商店用）：MD5 `896239f192934e0563f24f6d3f38bc80`、SHA-1 `b0ca0dcb1e9396a8df6cb42c92cb84f52a1f0ba9`、SHA-256 `e61d72601a15f3520eb1d5a4054d3bb1b2c26837424ec9a87842fe7caa8e57c5`（完整公钥在 `android/keystore/fingerprint.txt`）。
+- **CI**：`android-build.yml` 增加 release 步骤（从 Secrets `ANDROID_KEYSTORE_B64/ANDROID_KEYSTORE_PASSWORD/ANDROID_KEY_ALIAS/ANDROID_KEY_PASSWORD` 还原 keystore → `assembleRelease` → apksigner 校验 → 上传 `MeowPlay-android-release-apk`）；release 开启 R8 + 资源收缩（`proguard-rules.pro`），APK 3.8 MB。run `52330785239` 全绿，日志 apksigner `V2 Signer` SHA-256 与 keystore 指纹一致。首次 run `52330268862` release 步骤被跳过是因为 secrets 晚于触发创建，重跑即可。
+- **Release**：`android-1.0.0-rc1`（prerelease）挂了 `MeowPlay-1.0.0-release.apk`（3,802,766 B，SHA-256 `6b896da170803beedd024b64cf7eb63effdf1a70ec295a5211044fe81eee9ebe`），供真机验收与截图。
+- **合规改动**：`AppConfig` 加 `PRIVACY_URL_ZH = https://meowplay-official.pages.dev/privacy-zh.html` 与 `ICP_RECORD_NUMBER`（待备案号回填）；`MeowAppState` 加 `privacyAccepted` / `acceptPrivacy()`（SharedPreferences key `privacyPolicyAccepted`）；新增 `ui/PrivacyConsentScreen.kt` 首启中文隐私弹窗（同意才进引导/主界面，不同意弹确认后退出，可打开中文隐私页）；`RootScaffold` 接门禁；`SettingsScreen` 加中文隐私政策入口与备案号行。
+- **官网**：新增 `LegalSite/privacy-zh.html`（中文隐私政策），`privacy.html` 互链，首页 footer 加中文链接；push 后 Cloudflare Pages Git 集成自动部署，线上 `https://meowplay-official.pages.dev/privacy-zh.html` 200（`.html` 会 308 去后缀）。本地 wrangler OAuth 过期不必用。
+- **文档/素材**：`Docs/Android-上架-大陆应用市场.md`（进度表、证书指纹、APP 备案与软著/电子版权要求、各商店实名注册与提审字段、应用介绍/关键词/权限说明文案、截图要求、操作顺序）、`Docs/store-assets/icon-512.png`。
+- **未完成/需用户**：软著或电子版权认证、工信部 APP 备案、各商店开发者实名注册（需本人短信验证码 + 人脸 + 签协议；AI 不代办）、真机截图；当前 Android UI 文案为英文，若商店以未中文化驳回需做中文本地化。
