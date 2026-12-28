@@ -32,6 +32,8 @@ class MeowAppState(context: Context) {
 
     var hasCompletedOnboarding by mutableStateOf(prefs.getBoolean(KEY_ONBOARDING, false))
         private set
+    var privacyAccepted by mutableStateOf(prefs.getBoolean(KEY_PRIVACY, false))
+        private set
     var didAcknowledgeSafety by mutableStateOf(prefs.getBoolean(KEY_SAFETY, false))
         private set
     var successfulPlayCount by mutableIntStateOf(prefs.getInt(KEY_PLAY_COUNT, 0))
@@ -71,6 +73,12 @@ class MeowAppState(context: Context) {
     fun completeOnboarding() {
         hasCompletedOnboarding = true
         prefs.edit().putBoolean(KEY_ONBOARDING, true).apply()
+    }
+
+    /** Records that the user accepted the first-launch privacy notice. */
+    fun acceptPrivacy() {
+        privacyAccepted = true
+        prefs.edit().putBoolean(KEY_PRIVACY, true).apply()
     }
 
     fun acknowledgeSafety() {
@@ -247,6 +255,7 @@ class MeowAppState(context: Context) {
 
     companion object {
         private const val KEY_ONBOARDING = "hasCompletedOnboarding"
+        private const val KEY_PRIVACY = "privacyPolicyAccepted"
         private const val KEY_SAFETY = "didAcknowledgeSoundSafety"
         private const val KEY_PLAY_COUNT = "successfulPlayCount"
         private const val KEY_FAVORITES = "favorites"

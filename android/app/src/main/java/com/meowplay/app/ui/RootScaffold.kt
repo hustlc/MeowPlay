@@ -1,5 +1,6 @@
 package com.meowplay.app.ui
 
+import android.app.Activity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -29,11 +30,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.meowplay.app.AppConfig
 import com.meowplay.app.audio.CatVoiceRecorder
 import com.meowplay.app.data.MeowAppState
 import com.meowplay.app.model.SoundCard
@@ -51,16 +54,23 @@ private val tabs = listOf(
 @Composable
 fun MeowPlayApp(state: MeowAppState) {
     MeowPlayTheme {
+        val context = LocalContext.current
         var showOnboarding by remember { mutableStateOf(!state.hasCompletedOnboarding) }
-        if (showOnboarding) {
-            OnboardingScreen(
-                onComplete = {
-                    state.completeOnboarding()
-                    showOnboarding = false
-                }
+        when {
+            !state.privacyAccepted -> PrivacyConsentScreen(
+                onAgree = { state.acceptPrivacy() },
+                onOpenPolicy = { openUrl(context, AppConfig.PRIVACY_URL_ZH) },
+                onExit = { (context as? Activity)?.finish() },
             )
-        } else {
-            MainTabs(state)
+            showOnboarding -> {
+                OnboardingScreen(
+                    onComplete = {
+                        state.completeOnboarding()
+                        showOnboarding = false
+                    }
+                )
+            }
+            else -> MainTabs(state)
         }
     }
 }

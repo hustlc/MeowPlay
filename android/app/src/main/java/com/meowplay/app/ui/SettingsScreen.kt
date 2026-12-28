@@ -109,9 +109,17 @@ fun SettingsScreen(state: MeowAppState, modifier: Modifier = Modifier) {
         }
         item {
             SettingsSection(title = "Legal & support") {
+                SettingsLinkRow(text = "隐私政策（中文）", onClick = { openUrl(context, AppConfig.PRIVACY_URL_ZH) })
                 SettingsLinkRow(text = "Privacy", onClick = { openUrl(context, AppConfig.PRIVACY_URL) })
                 SettingsLinkRow(text = "Terms", onClick = { openUrl(context, AppConfig.TERMS_URL) })
                 SettingsLinkRow(text = "Support", onClick = { openUrl(context, AppConfig.SUPPORT_URL) })
+                if (AppConfig.ICP_RECORD_NUMBER.isNotBlank()) {
+                    Text(
+                        "ICP备案号：${AppConfig.ICP_RECORD_NUMBER}",
+                        color = palette.textSecondary,
+                        fontSize = 12.sp,
+                    )
+                }
             }
         }
         item {

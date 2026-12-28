@@ -11,7 +11,8 @@ Do not deploy `Archive/` or re-add `play.html` / `audio/` to `LegalSite` unless 
 ## Pages in this directory
 
 - `index.html` — homepage and release updates entry
-- `privacy.html` — Privacy Policy
+- `privacy.html` — Privacy Policy (English)
+- `privacy-zh.html` — 中文隐私政策 (used by Android app & mainland China app-store submissions)
 - `terms.html` — Terms of Use
 - `support.html` — Support and release updates
 - `app-icon.png`, `styles.css`, `_headers` — site assets

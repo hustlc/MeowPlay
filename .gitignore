@@ -14,3 +14,7 @@ codex-cat-audio-stage/CapturedWebAudio/*
 codex-cat-audio-stage/*
 !codex-cat-audio-stage/CapturedWebAudio/
 !codex-cat-audio-stage/CapturedWebAudio/README.md
+
+# Android release signing material (never commit)
+android/keystore/
+android/.gradle/
