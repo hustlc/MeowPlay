@@ -263,3 +263,9 @@ codex -C "D:\Synology-Codex\cat-sounds-ios" --sandbox danger-full-access --ask-f
 - **CI**：`.github/workflows/android-build.yml`（ubuntu-latest、temurin 17、`gradle/actions/setup-gradle@v4` 固定 Gradle 8.11.1、sdkmanager 补 android-35/build-tools 35.0.0、`gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon`、上传 APK 与失败测试报告；仅 `android/**` 或该 workflow 变化时触发）。
 - **产物**：run `52203471871` 全绿；artifact `MeowPlay-android-debug-apk` id `18012863595`（zip 19,206,151 字节，内含 `app-debug.apk`，debug 签名，任意 Android 8.0+ 可装）。
 - **待办**：把 APK 发朋友实测并收反馈（真机录音、播放、权限弹窗）；`android/README.md` 里 debug 体积说明已写；后续可选：release 签名 + R8 收缩（体积可降到几 MB）、把 `Favorites` 分段下划线样式整理、Gradle wrapper（当前依赖 CI 安装 Gradle 8.11.1，本地开发者需自备 Gradle）。
+
+### 2026-12-28 傍晚补充：APK 直链 Release + 关闭仓库通知邮件
+
+- GitHub Release `android-trial-1`（https://github.com/hustlc/MeowPlay/releases/tag/android-trial-1）挂了 `MeowPlay-android-trial.apk`（19,754,804 字节，asset id `957735807`，state uploaded，来自 run `52203471871` / commit `f36ca21` 的 artifact），朋友点链接即可直接下载 APK，无需解压；以后再出包可覆盖同一 release 的 asset 保持链接不变。
+- 仓库订阅已通过 API 设为 `ignored=true`（`PUT /repos/hustlc/MeowPlay/subscription`），后续 push / Actions 不再发邮件；已发出的邮件无法撤回，可在 Gmail 用 `from:notifications@github.com` 过滤归档。
+- 结论重申：不买 $99 付费开发者，大陆普通 iPhone 用户没有"点一下就能装"的正规渠道（免费 Apple ID 自签需每人电脑 + 7 天重签；TestFlight / Ad Hoc 均需付费账号）；零成本 iPhone 体验只剩网页/PWA 链接一条路（未做，用户已选安卓原生路线）。
