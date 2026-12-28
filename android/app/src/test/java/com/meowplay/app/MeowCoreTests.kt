@@ -291,11 +291,13 @@ class CatVoiceAnalyzerTest {
     fun splitsBurstsSeparatedByLongGapAndMergesShortGap() {
         val loud = List(10) { -15f }
         val quiet = List(6) { -60f }
-        val shortGap = List(4) { -60f }
+        // 5 quiet frames (0.25 s) still sits inside the 6-frame gap tolerance and keeps
+        // at least 20% of frames quiet so the noise floor stays at -60 dB.
+        val shortGap = List(5) { -60f }
         val twoBursts = CatVoiceFeatureExtractor.features(loud + quiet + loud, duration = 1.3)
         assertEquals(2, twoBursts.burstCount)
 
-        val merged = CatVoiceFeatureExtractor.features(loud + shortGap + loud, duration = 1.2)
+        val merged = CatVoiceFeatureExtractor.features(loud + shortGap + loud, duration = 1.25)
         assertEquals(1, merged.burstCount)
     }
 
