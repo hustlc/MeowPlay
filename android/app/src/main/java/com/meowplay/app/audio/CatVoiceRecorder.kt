@@ -72,7 +72,7 @@ class CatVoiceRecorder(private val context: Context) {
         }
         if (recorder == null || recorder.state != AudioRecord.STATE_INITIALIZED) {
             recorder?.release()
-            failureMessage = "The microphone could not start recording. Please try again."
+            failureMessage = "麦克风无法开始录音，请重试。"
             phase = Phase.FAILED
             return
         }
@@ -89,7 +89,7 @@ class CatVoiceRecorder(private val context: Context) {
             recorder.startRecording()
         } catch (e: Exception) {
             recorder.release()
-            failureMessage = "The microphone could not start recording. Please try again."
+            failureMessage = "麦克风无法开始录音，请重试。"
             phase = Phase.FAILED
             return
         }
@@ -202,7 +202,7 @@ class CatVoiceRecorder(private val context: Context) {
                     elapsed = duration
                     meterLevel = 0f
                     features = null
-                    failureMessage = "That was too quick. Tap the microphone and give your cat a moment to speak."
+                    failureMessage = "这次太快了。点一下麦克风，给你的猫咪一点时间开口。"
                     phase = Phase.FAILED
                 }
             }

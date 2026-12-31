@@ -13,8 +13,8 @@ object AppConfig {
     const val ICP_RECORD_NUMBER = ""
 
     const val DISCLAIMER =
-        "Designed for entertainment and enrichment. This app does not translate animal language or provide veterinary or behavioral advice. Cats may respond differently."
+        "本应用仅供娱乐与互动陪伴，不翻译动物语言，也不提供兽医或行为训练建议。每只猫咪的反应可能不同。"
 
     const val RECORDING_NOTE =
-        "The Cat → Human recorder is a playful on-device analysis of rhythm and loudness. Recordings are processed on this device, are never uploaded, and are not speech recognition or real translation."
+        "“猫 → 人”录音解读仅在本机对节奏和音量做趣味分析。录音只在本设备处理，绝不上传，不是语音识别，也不是真正的翻译。"
 }

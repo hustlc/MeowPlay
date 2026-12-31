@@ -77,22 +77,22 @@ class CatSpeechTranslatorTest {
     @Test
     fun singleMeowIsPoliteDemand() {
         val result = translator.translate("meow")!!
-        assertEquals("Polite demand", result.tone)
+        assertEquals("礼貌要求", result.tone)
         assertEquals(SoundCategory.FOOD_TIME, result.replyCategory)
         assertEquals(1, result.chatterLevel)
     }
 
     @Test
     fun twoAndThreeMeowsAreFollowUpNegotiation() {
-        assertEquals("Follow-up negotiation", translator.translate("meow meow")!!.tone)
-        assertEquals("Follow-up negotiation", translator.translate("meow meow meow")!!.tone)
+        assertEquals("连续谈判", translator.translate("meow meow")!!.tone)
+        assertEquals("连续谈判", translator.translate("meow meow meow")!!.tone)
         assertEquals(3, translator.translate("meow meow meow")!!.chatterLevel)
     }
 
     @Test
     fun fourOrMoreMeowsAreFullPresentation() {
         val four = translator.translate("meow meow meow meow")!!
-        assertEquals("Full presentation", four.tone)
+        assertEquals("完整汇报", four.tone)
         assertEquals(4, four.chatterLevel)
         assertEquals(5, translator.translate("meow meow meow meow meow meow")!!.chatterLevel)
     }
@@ -101,41 +101,41 @@ class CatSpeechTranslatorTest {
     fun trimsAndIgnoresCase() {
         val result = translator.translate("  MeOw  ")!!
         assertEquals("MeOw", result.speech)
-        assertEquals("Polite demand", result.tone)
+        assertEquals("礼貌要求", result.tone)
     }
 
     @Test
     fun recognisesChineseKeywords() {
-        assertEquals("Polite demand", translator.translate("喵")!!.tone)
-        assertEquals("Maximum cozy", translator.translate("呼噜")!!.tone)
-        assertEquals("Dramatic — possibly 3 a.m.", translator.translate("嗷")!!.tone)
+        assertEquals("礼貌要求", translator.translate("喵")!!.tone)
+        assertEquals("满格舒服", translator.translate("呼噜")!!.tone)
+        assertEquals("戏精附体——可能是凌晨三点", translator.translate("嗷")!!.tone)
     }
 
     @Test
     fun recognisesEveryGroup() {
-        assertEquals("Boundary time", translator.translate("hiss")!!.tone)
+        assertEquals("哈气警告", translator.translate("hiss")!!.tone)
         assertNull(translator.translate("hiss")!!.replyCategory)
-        assertEquals("Dramatic — possibly 3 a.m.", translator.translate("yowl")!!.tone)
+        assertEquals("戏精附体——可能是凌晨三点", translator.translate("yowl")!!.tone)
         assertEquals(SoundCategory.ATTENTION, translator.translate("yowl")!!.replyCategory)
-        assertEquals("Maximum cozy", translator.translate("purr")!!.tone)
+        assertEquals("满格舒服", translator.translate("purr")!!.tone)
         assertEquals(SoundCategory.AFFECTION, translator.translate("purr")!!.replyCategory)
-        assertEquals("Bird patrol", translator.translate("ekekek")!!.tone)
+        assertEquals("小鸟巡逻", translator.translate("ekekek")!!.tone)
         assertEquals(SoundCategory.PLAY_TIME, translator.translate("ekekek")!!.replyCategory)
-        assertEquals("Friendly hello", translator.translate("mrrp")!!.tone)
+        assertEquals("友好打招呼", translator.translate("mrrp")!!.tone)
         assertEquals(SoundCategory.COME_HERE, translator.translate("mrrp")!!.replyCategory)
     }
 
     @Test
     fun majorityWinsAndTiesKeepEarlierGroup() {
-        assertEquals("Maximum cozy", translator.translate("purr purr meow")!!.tone)
+        assertEquals("满格舒服", translator.translate("purr purr meow")!!.tone)
         // hiss comes before meow in group order, so a tie goes to hiss.
-        assertEquals("Boundary time", translator.translate("hiss meow")!!.tone)
+        assertEquals("哈气警告", translator.translate("hiss meow")!!.tone)
     }
 
     @Test
     fun unknownInputFallsBackToCatMonologue() {
         val single = translator.translate("blah")!!
-        assertEquals("Certified cat monologue", single.tone)
+        assertEquals("认证猫言猫语", single.tone)
         assertEquals(1, single.chatterLevel)
         assertNull(single.replyCategory)
 
@@ -145,9 +145,9 @@ class CatSpeechTranslatorTest {
     }
 
     @Test
-    fun tokenChipWordsAreLowercase() {
-        assertTrue(CatSoundToken.entries.all { it.word == it.raw.lowercase() })
-        assertEquals(listOf("meow", "mrrp", "purr", "ekekek", "hiss", "yowl"), CatSoundToken.entries.map { it.word })
+    fun tokenChipWordsAreChineseLabels() {
+        assertEquals(listOf("喵", "咪呜", "呼噜", "咔咔", "哈气", "嗷呜"), CatSoundToken.entries.map { it.word })
+        assertTrue(CatSoundToken.entries.all { it.word == it.label })
     }
 
     @Test
@@ -156,7 +156,7 @@ class CatSpeechTranslatorTest {
             translator.translate("meow".repeat(level).let { "meow ".repeat(level) })!!.chatterLabel
         }
         assertEquals(
-            listOf("One and done", "A little chatty", "Talkative", "Very talkative", "Certified chatterbox"),
+            listOf("一声就够", "有点话痨", "挺能聊", "相当能聊", "认证话痨王"),
             labels,
         )
     }
@@ -188,13 +188,13 @@ class PhraseTranslatorTest {
         val result = translator.translate("come here", cards)!!
         val expected = cards.filter { it.category == SoundCategory.COME_HERE }.minBy { it.sortOrder }
         assertEquals(expected.id, result.card.id)
-        assertEquals("a friendly invitation", result.mood)
+        assertEquals("一份友好的邀请", result.mood)
     }
 
     @Test
     fun unknownPhraseFallsBackToGentleFirstCard() {
         val result = translator.translate("zzz", cards)!!
-        assertEquals("a gentle cat-sound guess", result.mood)
+        assertEquals("一次温柔的猫叫猜测", result.mood)
         assertEquals(cards.minBy { it.sortOrder }.id, result.card.id)
     }
 
@@ -220,44 +220,44 @@ class CatVoiceAnalyzerTest {
     @Test
     fun silenceReportsNoMeow() {
         val result = analyzer.translate(features(bursts = 0))
-        assertEquals("Silent treatment", result.tone)
-        assertEquals("No meow detected", result.speech)
+        assertEquals("高冷沉默", result.tone)
+        assertEquals("未检测到猫叫", result.speech)
         assertEquals(1, result.chatterLevel)
         assertNull(result.replyCategory)
     }
 
     @Test
     fun summaryUsesSingularAndPlural() {
-        assertEquals("1 meow · 1.0s", CatVoiceAnalyzer.speechSummary(features(bursts = 1, duration = 1.0)))
-        assertEquals("3 meows · 2.5s", CatVoiceAnalyzer.speechSummary(features(bursts = 3, duration = 2.5)))
-        assertEquals("No meow detected", CatVoiceAnalyzer.speechSummary(features(bursts = 0)))
+        assertEquals("1 声喵叫 · 1.0 秒", CatVoiceAnalyzer.speechSummary(features(bursts = 1, duration = 1.0)))
+        assertEquals("3 声喵叫 · 2.5 秒", CatVoiceAnalyzer.speechSummary(features(bursts = 3, duration = 2.5)))
+        assertEquals("未检测到猫叫", CatVoiceAnalyzer.speechSummary(features(bursts = 0)))
     }
 
     @Test
     fun burstCountDrivesToneAndLevel() {
         val two = analyzer.translate(features(bursts = 2, duration = 2.0))
-        assertEquals("Follow-up negotiation", two.tone)
+        assertEquals("连续谈判", two.tone)
         assertEquals(SoundCategory.FOOD_TIME, two.replyCategory)
         assertEquals(3, two.chatterLevel)
 
         val three = analyzer.translate(features(bursts = 3, duration = 2.0))
-        assertEquals("Three-act drama", three.tone)
+        assertEquals("三幕大戏", three.tone)
         assertEquals(SoundCategory.ATTENTION, three.replyCategory)
         assertEquals(4, three.chatterLevel)
 
         val four = analyzer.translate(features(bursts = 4, duration = 2.0))
-        assertEquals("Full presentation", four.tone)
+        assertEquals("完整汇报", four.tone)
         assertEquals(SoundCategory.FOOD_TIME, four.replyCategory)
         assertEquals(5, four.chatterLevel)
     }
 
     @Test
     fun singleBurstBranches() {
-        assertEquals("Maximum cozy", analyzer.translate(features(longest = 1.8, variation = 2f)).tone)
-        assertEquals("Long, dramatic monologue", analyzer.translate(features(longest = 1.8, variation = 5f)).tone)
-        assertEquals("Dramatic announcement", analyzer.translate(features(longest = 0.8, peak = -3f)).tone)
-        assertEquals("Tiny squeak", analyzer.translate(features(longest = 0.2, peak = -20f)).tone)
-        assertEquals("Polite demand", analyzer.translate(features(longest = 0.8, peak = -20f)).tone)
+        assertEquals("满格舒服", analyzer.translate(features(longest = 1.8, variation = 2f)).tone)
+        assertEquals("长篇独白", analyzer.translate(features(longest = 1.8, variation = 5f)).tone)
+        assertEquals("紧急宣布", analyzer.translate(features(longest = 0.8, peak = -3f)).tone)
+        assertEquals("小声嘀咕", analyzer.translate(features(longest = 0.2, peak = -20f)).tone)
+        assertEquals("礼貌要求", analyzer.translate(features(longest = 0.8, peak = -20f)).tone)
     }
 
     @Test

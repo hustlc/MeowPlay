@@ -129,8 +129,8 @@ class CatVoiceAnalyzer {
         if (features.burstCount <= 0) {
             return CatSpeechTranslation(
                 speech = speech,
-                meaning = "Not a single meow was detected. In cat, silence is also a statement.",
-                tone = "Silent treatment",
+                meaning = "一声喵都没检测到。在猫的语言里，沉默也是一种表态。",
+                tone = "高冷沉默",
                 chatterLevel = 1,
                 replyCategory = null,
             )
@@ -142,50 +142,50 @@ class CatVoiceAnalyzer {
         val baseLevel: Int
         when {
             features.burstCount >= 4 -> {
-                tone = "Full presentation"
-                meaning = "I have prepared a twelve-part presentation about dinner, and you will hear every slide."
+                tone = "完整汇报"
+                meaning = "我准备了一场关于晚饭的十二页汇报，每一页你都要听完。"
                 replyCategory = SoundCategory.FOOD_TIME
                 baseLevel = 5
             }
             features.burstCount == 3 -> {
-                tone = "Three-act drama"
-                meaning = "I have three points. You will hear all three, in order, with feeling."
+                tone = "三幕大戏"
+                meaning = "我有三点要讲。你会按顺序全部听完，而且带感情。"
                 replyCategory = SoundCategory.ATTENTION
                 baseLevel = 4
             }
             features.burstCount == 2 -> {
-                tone = "Follow-up negotiation"
-                meaning = "I said it once. Now I've said it twice. This is a follow-up about the snack."
+                tone = "连续谈判"
+                meaning = "我已经说过一遍了，现在又说了一遍。这是关于零食的后续沟通。"
                 replyCategory = SoundCategory.FOOD_TIME
                 baseLevel = 3
             }
             features.longestBurst >= 1.6 && features.levelVariation <= 3.6f -> {
-                tone = "Maximum cozy"
-                meaning = "I am comfortable. Do not move your lap for the next four hours."
+                tone = "满格舒服"
+                meaning = "我很舒服。接下来四个小时，请不要挪动你的大腿。"
                 replyCategory = SoundCategory.AFFECTION
                 baseLevel = 2
             }
             features.longestBurst >= 1.6 -> {
-                tone = "Long, dramatic monologue"
-                meaning = "So much to say. I have been rehearsing this since you left the room."
+                tone = "长篇独白"
+                meaning = "想说的话太多了。从你离开房间开始，我就一直在彩排。"
                 replyCategory = SoundCategory.ATTENTION
                 baseLevel = 4
             }
             features.peakLevel >= -6f -> {
-                tone = "Dramatic announcement"
-                meaning = "HUMAN. I have an urgent announcement. It is about dinner."
+                tone = "紧急宣布"
+                meaning = "人类！我有重要通知！是关于晚饭的。"
                 replyCategory = SoundCategory.ATTENTION
                 baseLevel = 2
             }
             features.longestBurst < 0.35 -> {
-                tone = "Tiny squeak"
-                meaning = "A very small opinion, delivered with great confidence."
+                tone = "小声嘀咕"
+                meaning = "一个很小的意见，但说得非常有自信。"
                 replyCategory = SoundCategory.AFFECTION
                 baseLevel = 1
             }
             else -> {
-                tone = "Polite demand"
-                meaning = "Human. Attention. Preferably in snack form."
+                tone = "礼貌要求"
+                meaning = "人类。注意我。最好是零食形式。"
                 replyCategory = SoundCategory.FOOD_TIME
                 baseLevel = 1
             }
@@ -203,10 +203,9 @@ class CatVoiceAnalyzer {
 
     companion object {
         fun speechSummary(features: CatVoiceFeatures): String {
-            if (features.burstCount <= 0) return "No meow detected"
-            val unit = if (features.burstCount == 1) "meow" else "meows"
+            if (features.burstCount <= 0) return "未检测到猫叫"
             val seconds = String.format(Locale.US, "%.1f", features.duration)
-            return "${features.burstCount} $unit · ${seconds}s"
+            return "${features.burstCount} 声喵叫 · ${seconds} 秒"
         }
     }
 }

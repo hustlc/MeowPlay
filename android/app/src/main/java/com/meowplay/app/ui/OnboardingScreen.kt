@@ -28,18 +28,18 @@ private data class OnboardingItem(val mood: MascotMood, val title: String, val m
 private val onboardingItems = listOf(
     OnboardingItem(
         mood = MascotMood.HAPPY,
-        title = "Play. Watch. Connect.",
-        message = "Explore gentle cat sounds and see how your cat chooses to respond.",
+        title = "播放，观察，互动",
+        message = "探索温柔的猫咪音效，看看你的猫咪会如何回应。",
     ),
     OnboardingItem(
         mood = MascotMood.CURIOUS,
-        title = "Start Quietly",
-        message = "Lower your media volume before every session. Stop if your cat seems uncomfortable.",
+        title = "从低音量开始",
+        message = "每次播放前请先调低媒体音量。如果猫咪看起来不舒服，请立即停止。",
     ),
     OnboardingItem(
         mood = MascotMood.WINK,
-        title = "Playful, Not Literal",
-        message = "Turn a phrase into a playful cat-sound choice, or record your cat and get a playful reading. It is entertainment, not a real animal-language translation.",
+        title = "趣味互动，并非真翻译",
+        message = "输入一句话，匹配一段俏皮的猫叫；或者录下猫咪的叫声，得到一份好玩的解读。本应用仅供娱乐，不是真正的动物语言翻译。",
     ),
 )
 
@@ -106,7 +106,7 @@ fun OnboardingScreen(onComplete: () -> Unit) {
                     }
                 }
                 MeowPrimaryButton(
-                    text = if (pagerState.currentPage == onboardingItems.size - 1) "Start Playing" else "Continue",
+                    text = if (pagerState.currentPage == onboardingItems.size - 1) "开始体验" else "继续",
                     onClick = {
                         if (pagerState.currentPage == onboardingItems.size - 1) {
                             onComplete()

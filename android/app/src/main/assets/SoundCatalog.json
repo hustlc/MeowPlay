@@ -1,7 +1,7 @@
 [
   {
     "id": "hello_kitty",
-    "title": "Hello, Kitty",
+    "title": "你好呀，小猫咪",
     "category": "Greeting",
     "tier": "free",
     "safetyTag": "gentle",
@@ -11,7 +11,7 @@
   },
   {
     "id": "good_morning_cat",
-    "title": "Good Morning, Cat",
+    "title": "早上好，猫咪",
     "category": "Greeting",
     "tier": "premium",
     "safetyTag": "gentle",
@@ -21,7 +21,7 @@
   },
   {
     "id": "nice_to_see_you",
-    "title": "Nice to See You",
+    "title": "见到你真开心",
     "category": "Greeting",
     "tier": "premium",
     "safetyTag": "gentle",
@@ -31,7 +31,7 @@
   },
   {
     "id": "welcome_home",
-    "title": "Welcome Home",
+    "title": "欢迎回家",
     "category": "Greeting",
     "tier": "premium",
     "safetyTag": "gentle",
@@ -41,7 +41,7 @@
   },
   {
     "id": "hey_little_friend",
-    "title": "Hey, Little Friend",
+    "title": "嘿，小朋友",
     "category": "Greeting",
     "tier": "premium",
     "safetyTag": "gentle",
@@ -51,7 +51,7 @@
   },
   {
     "id": "im_mom",
-    "title": "I'm Mom",
+    "title": "我是铲屎官",
     "category": "Affection",
     "tier": "free",
     "safetyTag": "gentle",
@@ -61,7 +61,7 @@
   },
   {
     "id": "youre_mom",
-    "title": "You're Mom",
+    "title": "你是铲屎官",
     "category": "Affection",
     "tier": "premium",
     "safetyTag": "gentle",
@@ -71,7 +71,7 @@
   },
   {
     "id": "i_love_you_cat",
-    "title": "I Love You, Cat",
+    "title": "我爱你，猫咪",
     "category": "Affection",
     "tier": "premium",
     "safetyTag": "gentle",
@@ -81,7 +81,7 @@
   },
   {
     "id": "you_are_so_cute",
-    "title": "You Are So Cute",
+    "title": "你太可爱了",
     "category": "Affection",
     "tier": "premium",
     "safetyTag": "gentle",
@@ -91,7 +91,7 @@
   },
   {
     "id": "cuddle_with_me",
-    "title": "Cuddle With Me",
+    "title": "来贴贴",
     "category": "Affection",
     "tier": "premium",
     "safetyTag": "gentle",
@@ -101,7 +101,7 @@
   },
   {
     "id": "look_at_me",
-    "title": "Look at Me",
+    "title": "看着我呀",
     "category": "Attention",
     "tier": "free",
     "safetyTag": "neutral",
@@ -111,7 +111,7 @@
   },
   {
     "id": "hey_over_here",
-    "title": "Hey, Over Here",
+    "title": "嘿，看这边",
     "category": "Attention",
     "tier": "premium",
     "safetyTag": "neutral",
@@ -121,7 +121,7 @@
   },
   {
     "id": "can_you_hear_me",
-    "title": "Can You Hear Me?",
+    "title": "听得到吗",
     "category": "Attention",
     "tier": "premium",
     "safetyTag": "neutral",
@@ -131,7 +131,7 @@
   },
   {
     "id": "gentle_attention",
-    "title": "A Little Attention",
+    "title": "求关注一下下",
     "category": "Attention",
     "tier": "premium",
     "safetyTag": "gentle",
@@ -141,7 +141,7 @@
   },
   {
     "id": "one_more_meow",
-    "title": "One More Meow",
+    "title": "再叫一声",
     "category": "Attention",
     "tier": "premium",
     "safetyTag": "neutral",
@@ -151,7 +151,7 @@
   },
   {
     "id": "come_here",
-    "title": "Come Here",
+    "title": "过来呀",
     "category": "Come Here",
     "tier": "free",
     "safetyTag": "gentle",
@@ -161,7 +161,7 @@
   },
   {
     "id": "follow_me",
-    "title": "Follow Me",
+    "title": "跟我来",
     "category": "Come Here",
     "tier": "premium",
     "safetyTag": "gentle",
@@ -171,7 +171,7 @@
   },
   {
     "id": "join_me_here",
-    "title": "Join Me Here",
+    "title": "来我这儿",
     "category": "Come Here",
     "tier": "premium",
     "safetyTag": "gentle",
@@ -181,7 +181,7 @@
   },
   {
     "id": "this_way_friend",
-    "title": "This Way, Friend",
+    "title": "这边走，朋友",
     "category": "Come Here",
     "tier": "premium",
     "safetyTag": "gentle",
@@ -191,7 +191,7 @@
   },
   {
     "id": "come_sniff_this",
-    "title": "Come Sniff This",
+    "title": "来闻闻这个",
     "category": "Come Here",
     "tier": "premium",
     "safetyTag": "neutral",
@@ -201,7 +201,7 @@
   },
   {
     "id": "snack_time",
-    "title": "Snack Time",
+    "title": "零食时间",
     "category": "Food Time",
     "tier": "free",
     "safetyTag": "neutral",
@@ -211,7 +211,7 @@
   },
   {
     "id": "dinner_is_ready",
-    "title": "Dinner Is Ready",
+    "title": "开饭啦",
     "category": "Food Time",
     "tier": "premium",
     "safetyTag": "neutral",
@@ -221,7 +221,7 @@
   },
   {
     "id": "play_with_me",
-    "title": "Play With Me",
+    "title": "陪我玩",
     "category": "Play Time",
     "tier": "free",
     "safetyTag": "gentle",
@@ -231,7 +231,7 @@
   },
   {
     "id": "cozy_time",
-    "title": "Cozy Time",
+    "title": "暖暖时光",
     "category": "Calm & Cozy",
     "tier": "free",
     "safetyTag": "gentle",
@@ -241,7 +241,7 @@
   },
   {
     "id": "settle_in",
-    "title": "Settle In",
+    "title": "窝好啦",
     "category": "Calm & Cozy",
     "tier": "premium",
     "safetyTag": "gentle",
@@ -251,7 +251,7 @@
   },
   {
     "id": "soft_purrs",
-    "title": "Soft Purrs",
+    "title": "轻轻的呼噜",
     "category": "Calm & Cozy",
     "tier": "premium",
     "safetyTag": "gentle",
@@ -261,7 +261,7 @@
   },
   {
     "id": "easy_does_it",
-    "title": "Easy Does It",
+    "title": "慢慢来",
     "category": "Calm & Cozy",
     "tier": "premium",
     "safetyTag": "gentle",
@@ -271,7 +271,7 @@
   },
   {
     "id": "rest_with_me",
-    "title": "Rest With Me",
+    "title": "陪我歇会儿",
     "category": "Calm & Cozy",
     "tier": "premium",
     "safetyTag": "gentle",
@@ -281,7 +281,7 @@
   },
   {
     "id": "whats_that",
-    "title": "What's That?",
+    "title": "那是什么？",
     "category": "Curious & Social",
     "tier": "free",
     "safetyTag": "neutral",

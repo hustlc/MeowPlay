@@ -1,18 +1,18 @@
 package com.meowplay.app.model
 
-enum class SoundCategory(val raw: String) {
-    GREETING("Greeting"),
-    AFFECTION("Affection"),
-    ATTENTION("Attention"),
-    COME_HERE("Come Here"),
-    FOOD_TIME("Food Time"),
-    PLAY_TIME("Play Time"),
-    CALM_AND_COZY("Calm & Cozy"),
-    CURIOUS_AND_SOCIAL("Curious & Social");
+enum class SoundCategory(val raw: String, val label: String) {
+    GREETING("Greeting", "打招呼"),
+    AFFECTION("Affection", "撒娇"),
+    ATTENTION("Attention", "求关注"),
+    COME_HERE("Come Here", "过来"),
+    FOOD_TIME("Food Time", "开饭"),
+    PLAY_TIME("Play Time", "玩耍"),
+    CALM_AND_COZY("Calm & Cozy", "安静陪伴"),
+    CURIOUS_AND_SOCIAL("Curious & Social", "好奇社交");
 
     companion object {
         fun fromRaw(raw: String): SoundCategory =
-            entries.firstOrNull { it.raw == raw } ?: error("Unknown category: $raw")
+            entries.firstOrNull { it.raw == raw } ?: error("未知分类：$raw")
     }
 }
 
@@ -22,7 +22,7 @@ enum class AccessTier(val raw: String) {
 
     companion object {
         fun fromRaw(raw: String): AccessTier =
-            entries.firstOrNull { it.raw == raw } ?: error("Unknown tier: $raw")
+            entries.firstOrNull { it.raw == raw } ?: error("未知档位：$raw")
     }
 }
 
@@ -32,7 +32,7 @@ enum class SoundSafetyTag(val raw: String) {
 
     companion object {
         fun fromRaw(raw: String): SoundSafetyTag =
-            entries.firstOrNull { it.raw == raw } ?: error("Unknown safety tag: $raw")
+            entries.firstOrNull { it.raw == raw } ?: error("未知安全标签：$raw")
     }
 }
 
@@ -57,7 +57,7 @@ object CatalogLoader {
         val array = try {
             org.json.JSONArray(json)
         } catch (e: Exception) {
-            throw CatalogException("The sound catalog could not be read: ${e.message}")
+            throw CatalogException("音效目录读取失败：${e.message}")
         }
         val cards = ArrayList<SoundCard>(array.length())
         for (i in 0 until array.length()) {
@@ -76,29 +76,29 @@ object CatalogLoader {
                     )
                 )
             } catch (e: Exception) {
-                throw CatalogException("The sound catalog could not be read: ${e.message}")
+                throw CatalogException("音效目录读取失败：${e.message}")
             }
         }
         if (cards.isEmpty()) {
-            throw CatalogException("Expected 1 sound card but found 0.")
+            throw CatalogException("至少需要 1 张音效卡片，当前为 0 张。")
         }
         val ids = HashSet<String>()
         val assets = HashSet<String>()
         val sortOrders = HashSet<Int>()
         for (card in cards) {
-            if (!ids.add(card.id)) throw CatalogException("The sound catalog contains a duplicate id: ${card.id}.")
+            if (!ids.add(card.id)) throw CatalogException("音效目录中存在重复的 id：${card.id}。")
             if (!card.assetName.endsWith(".m4a") || card.assetName.contains("/")) {
-                throw CatalogException("The sound catalog contains an invalid .m4a asset name: ${card.assetName}.")
+                throw CatalogException("音效目录中存在无效的 .m4a 音频文件名：${card.assetName}。")
             }
             if (!assets.add(card.assetName)) {
-                throw CatalogException("The sound catalog contains a duplicate audio asset: ${card.assetName}.")
+                throw CatalogException("音效目录中存在重复的音频文件：${card.assetName}。")
             }
             if (!sortOrders.add(card.sortOrder)) {
-                throw CatalogException("The sound catalog contains a duplicate sort order: ${card.sortOrder}.")
+                throw CatalogException("音效目录中存在重复的排序值：${card.sortOrder}。")
             }
         }
         val freeCount = cards.count { it.tier == AccessTier.FREE }
-        if (freeCount <= 0) throw CatalogException("Expected 1 free card but found $freeCount.")
+        if (freeCount <= 0) throw CatalogException("至少需要 1 张免费卡片，当前为 $freeCount 张。")
         return cards.sortedBy { it.sortOrder }
     }
 }

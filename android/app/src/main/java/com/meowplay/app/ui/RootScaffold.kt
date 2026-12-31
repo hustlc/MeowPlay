@@ -44,11 +44,11 @@ import com.meowplay.app.model.SoundCard
 private data class TabItem(val label: String, val icon: ImageVector)
 
 private val tabs = listOf(
-    TabItem("Sounds", Icons.Filled.GraphicEq),
-    TabItem("Translate", Icons.Filled.Translate),
-    TabItem("Favorites", Icons.Filled.Favorite),
-    TabItem("Journal", Icons.AutoMirrored.Filled.MenuBook),
-    TabItem("Settings", Icons.Filled.Settings),
+    TabItem("音效", Icons.Filled.GraphicEq),
+    TabItem("翻译", Icons.Filled.Translate),
+    TabItem("收藏", Icons.Filled.Favorite),
+    TabItem("记录", Icons.AutoMirrored.Filled.MenuBook),
+    TabItem("设置", Icons.Filled.Settings),
 )
 
 @Composable
@@ -147,21 +147,21 @@ private fun MainTabs(state: MeowAppState) {
         AlertDialog(
             onDismissRequest = { state.cancelPendingSafetyPlay() },
             containerColor = palette.card,
-            title = { Text("Start at low volume", color = palette.textPrimary, fontWeight = FontWeight.Bold) },
+            title = { Text("从低音量开始播放", color = palette.textPrimary, fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    "Your cat may react differently. Stop playback if they move away, flatten their ears, or seem uncomfortable.",
+                    "每只猫咪的反应可能不同。如果它走开、压平耳朵或看起来不舒服，请立即停止播放。",
                     color = palette.textSecondary,
                 )
             },
             confirmButton = {
                 TextButton(onClick = { state.confirmPendingSafetyPlay() }) {
-                    Text("Play", color = palette.roseInk, fontWeight = FontWeight.Bold)
+                    Text("播放", color = palette.roseInk, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { state.cancelPendingSafetyPlay() }) {
-                    Text("Cancel", color = palette.textSecondary)
+                    Text("取消", color = palette.textSecondary)
                 }
             },
         )
@@ -172,11 +172,11 @@ private fun MainTabs(state: MeowAppState) {
         AlertDialog(
             onDismissRequest = { state.audioPlayer.errorMessage = null },
             containerColor = palette.card,
-            title = { Text("Couldn’t play that sound", color = palette.textPrimary, fontWeight = FontWeight.Bold) },
+            title = { Text("这个音效没能播放", color = palette.textPrimary, fontWeight = FontWeight.Bold) },
             text = { Text(error, color = palette.textSecondary) },
             confirmButton = {
                 TextButton(onClick = { state.audioPlayer.errorMessage = null }) {
-                    Text("OK", color = palette.roseInk, fontWeight = FontWeight.Bold)
+                    Text("知道了", color = palette.roseInk, fontWeight = FontWeight.Bold)
                 }
             },
         )

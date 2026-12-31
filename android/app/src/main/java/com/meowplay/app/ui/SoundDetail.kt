@@ -35,7 +35,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -68,10 +67,10 @@ fun SoundDetailContent(state: MeowAppState, card: SoundCard, onClose: () -> Unit
         verticalArrangement = Arrangement.spacedBy(18.dp),
     ) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("Sound", color = palette.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            Text("音效详情", color = palette.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
             Spacer(modifier = Modifier.weight(1f))
             TextButton(onClick = onClose) {
-                Text("Done", color = palette.roseInk, fontWeight = FontWeight.Bold)
+                Text("完成", color = palette.roseInk, fontWeight = FontWeight.Bold)
             }
         }
 
@@ -98,7 +97,7 @@ fun SoundDetailContent(state: MeowAppState, card: SoundCard, onClose: () -> Unit
                 textAlign = TextAlign.Center,
             )
             Text(
-                text = "A playful ${card.category.raw.lowercase()} intent",
+                text = "一声俏皮的「${card.category.label}」",
                 color = palette.textSecondary,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Medium,
@@ -108,9 +107,9 @@ fun SoundDetailContent(state: MeowAppState, card: SoundCard, onClose: () -> Unit
         val isPlaying = state.audioPlayer.playingId == card.id
         val onCooldown = state.audioPlayer.cooldownId == card.id && !isPlaying
         val playTitle = when {
-            isPlaying -> "Stop"
-            onCooldown -> "Wait a moment"
-            else -> "Play"
+            isPlaying -> "停止"
+            onCooldown -> "稍等一下"
+            else -> "播放"
         }
         MeowPrimaryButton(
             text = playTitle,
@@ -122,13 +121,13 @@ fun SoundDetailContent(state: MeowAppState, card: SoundCard, onClose: () -> Unit
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             val isFavorite = state.isFavorite(card.id)
             MeowSoftButton(
-                text = if (isFavorite) "Remove Favorite" else "Add to Favorites",
+                text = if (isFavorite) "取消收藏" else "加入收藏",
                 onClick = { state.toggleFavorite(card.id) },
                 modifier = Modifier.weight(1f),
                 leadingIcon = if (isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
             )
             MeowSoftButton(
-                text = "Add to Playlist",
+                text = "加入播放列表",
                 onClick = { showPlaylistPicker = true },
                 modifier = Modifier.weight(1f),
                 leadingIcon = Icons.Filled.PlaylistAdd,
@@ -142,13 +141,13 @@ fun SoundDetailContent(state: MeowAppState, card: SoundCard, onClose: () -> Unit
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Text(
-                        text = "How did your cat respond?",
+                        text = "你的猫咪有什么反应？",
                         color = palette.textPrimary,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold,
                     )
                     CatReaction.entries.forEach { reaction ->
-                        SoftReactionButton(text = reaction.raw) {
+                        SoftReactionButton(text = reaction.label) {
                             state.recordReaction(card.id, reaction)
                             canRecordReaction = false
                         }
@@ -173,7 +172,6 @@ fun SoundDetailContent(state: MeowAppState, card: SoundCard, onClose: () -> Unit
 
 @Composable
 private fun SoftReactionButton(text: String, onClick: () -> Unit) {
-    val palette = meowPalette()
     MeowSoftButton(
         text = text,
         onClick = onClick,
@@ -188,7 +186,7 @@ private fun PlaylistPickerDialog(state: MeowAppState, soundId: String, onDismiss
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = palette.card,
-        title = { Text("Add to Playlist", color = palette.textPrimary, fontWeight = FontWeight.Bold) },
+        title = { Text("加入播放列表", color = palette.textPrimary, fontWeight = FontWeight.Bold) },
         text = {
             Column(
                 modifier = Modifier
@@ -198,7 +196,7 @@ private fun PlaylistPickerDialog(state: MeowAppState, soundId: String, onDismiss
             ) {
                 if (state.playlists.isEmpty()) {
                     Text(
-                        text = "No playlists yet. Create one below.",
+                        text = "还没有播放列表，在下方新建一个吧。",
                         color = palette.textSecondary,
                         fontSize = 14.sp,
                     )
@@ -233,7 +231,7 @@ private fun PlaylistPickerDialog(state: MeowAppState, soundId: String, onDismiss
                                 modifier = Modifier.weight(1f),
                             )
                             Text(
-                                text = if (contains) "Added" else "Tap to add",
+                                text = if (contains) "已加入" else "点击加入",
                                 color = palette.textSecondary,
                                 fontSize = 12.sp,
                             )
@@ -242,7 +240,7 @@ private fun PlaylistPickerDialog(state: MeowAppState, soundId: String, onDismiss
                 }
                 MeowCard(modifier = Modifier.fillMaxWidth(), corner = 14.dp) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("New playlist", color = palette.textSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text("新建播放列表", color = palette.textSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         BasicTextField(
                             value = newName,
                             onValueChange = { newName = it },
@@ -251,7 +249,7 @@ private fun PlaylistPickerDialog(state: MeowAppState, soundId: String, onDismiss
                             modifier = Modifier.fillMaxWidth(),
                         )
                         MeowSoftButton(
-                            text = "Create & Add",
+                            text = "创建并加入",
                             onClick = {
                                 val playlist = state.createPlaylist(newName)
                                 if (playlist != null) {
@@ -267,7 +265,7 @@ private fun PlaylistPickerDialog(state: MeowAppState, soundId: String, onDismiss
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Close", color = palette.roseInk, fontWeight = FontWeight.Bold) }
+            TextButton(onClick = onDismiss) { Text("关闭", color = palette.roseInk, fontWeight = FontWeight.Bold) }
         },
     )
 }

@@ -49,7 +49,7 @@ class MeowAudioPlayer(private val context: Context) {
             mainHandler.postDelayed(clearCooldown, 5000)
             true
         } catch (e: Exception) {
-            errorMessage = "This sound could not be played: ${e.message ?: "unknown error"}"
+            errorMessage = "这个音效播放失败：${e.message ?: "未知错误"}"
             playingId = null
             false
         }

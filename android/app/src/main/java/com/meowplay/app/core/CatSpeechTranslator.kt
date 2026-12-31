@@ -3,16 +3,16 @@ package com.meowplay.app.core
 import com.meowplay.app.model.SoundCategory
 
 /** A quick-tap word the user can append when describing a talkative cat. */
-enum class CatSoundToken(val raw: String) {
-    MEOW("Meow"),
-    MRRP("Mrrp"),
-    PURR("Purr"),
-    CHATTER("Ekekek"),
-    HISS("Hiss"),
-    YOWL("Yowl");
+enum class CatSoundToken(val raw: String, val label: String) {
+    MEOW("Meow", "喵"),
+    MRRP("Mrrp", "咪呜"),
+    PURR("Purr", "呼噜"),
+    CHATTER("Ekekek", "咔咔"),
+    HISS("Hiss", "哈气"),
+    YOWL("Yowl", "嗷呜");
 
     /** The word written into the text field when the chip is tapped. */
-    val word: String get() = raw.lowercase()
+    val word: String get() = label
 }
 
 /** The playful "what your cat meant" result for the Cat -> Human direction. */
@@ -27,11 +27,11 @@ data class CatSpeechTranslation(
 ) {
     val chatterLabel: String
         get() = when (chatterLevel) {
-            1 -> "One and done"
-            2 -> "A little chatty"
-            3 -> "Talkative"
-            4 -> "Very talkative"
-            else -> "Certified chatterbox"
+            1 -> "一声就够"
+            2 -> "有点话痨"
+            3 -> "挺能聊"
+            4 -> "相当能聊"
+            else -> "认证话痨王"
         }
 }
 
@@ -47,7 +47,7 @@ class CatSpeechTranslator {
         Group.YOWL to listOf("yowl", "howl", "awoo", "wail", "scream", "caterwaul", "嗷", "嚎", "尖叫"),
         Group.PURR to listOf("purr", "呼噜", "咕噜", "打呼"),
         Group.CHATTER to listOf("ekek", "chatter", "keke", "咔咔", "嘎嘎"),
-        Group.TRILL to listOf("mrr", "brrp", "trill", "chirp", "唧", "啾"),
+        Group.TRILL to listOf("mrr", "brrp", "trill", "chirp", "唧", "啾", "咪呜"),
         Group.MEOW to listOf("meow", "mew", "miao", "喵"),
     )
 
@@ -68,50 +68,50 @@ class CatSpeechTranslator {
         val replyCategory: SoundCategory?
         when (dominant) {
             Group.HISS -> {
-                tone = "Boundary time"
-                meaning = "Back off, human. This lap is closed."
+                tone = "哈气警告"
+                meaning = "退后，人类。这个大腿今天不营业。"
                 replyCategory = null
             }
             Group.YOWL -> {
-                tone = "Dramatic — possibly 3 a.m."
-                meaning = "It is 3 a.m. Somewhere, a human was sleeping. Not anymore."
+                tone = "戏精附体——可能是凌晨三点"
+                meaning = "现在是凌晨三点。某个地方有人正在睡觉——现在不是了。"
                 replyCategory = SoundCategory.ATTENTION
             }
             Group.PURR -> {
-                tone = "Maximum cozy"
-                meaning = "I am comfortable. Do not move your lap for the next four hours."
+                tone = "满格舒服"
+                meaning = "我很舒服。接下来四个小时，请不要挪动你的大腿。"
                 replyCategory = SoundCategory.AFFECTION
             }
             Group.CHATTER -> {
-                tone = "Bird patrol"
-                meaning = "Bird! Bird! Look at the bird! Why can't I reach the bird?"
+                tone = "小鸟巡逻"
+                meaning = "鸟！鸟！快看那只鸟！为什么我够不到那只鸟？"
                 replyCategory = SoundCategory.PLAY_TIME
             }
             Group.TRILL -> {
-                tone = "Friendly hello"
-                meaning = "Hello. I have decided to acknowledge your existence."
+                tone = "友好打招呼"
+                meaning = "你好。我决定承认你的存在了。"
                 replyCategory = SoundCategory.COME_HERE
             }
             Group.MEOW -> {
                 when {
                     totalUnits >= 4 -> {
-                        tone = "Full presentation"
-                        meaning = "I have prepared a twelve-part presentation about dinner, and you will hear every slide."
+                        tone = "完整汇报"
+                        meaning = "我准备了一场关于晚饭的十二页汇报，每一页你都要听完。"
                     }
                     totalUnits >= 2 -> {
-                        tone = "Follow-up negotiation"
-                        meaning = "I said it once. Now I've said it twice. This is a follow-up about the snack."
+                        tone = "连续谈判"
+                        meaning = "我已经说过一遍了，现在又说了一遍。这是关于零食的后续沟通。"
                     }
                     else -> {
-                        tone = "Polite demand"
-                        meaning = "Human. Attention. Preferably in snack form."
+                        tone = "礼貌要求"
+                        meaning = "人类。注意我。最好是零食形式。"
                     }
                 }
                 replyCategory = SoundCategory.FOOD_TIME
             }
             null -> {
-                tone = "Certified cat monologue"
-                meaning = "Something very important, delivered with total confidence. Translation pending — cats remain a mystery."
+                tone = "认证猫言猫语"
+                meaning = "非常重要的事，以十足的自信说了出来。翻译待定——猫咪依然是谜。"
                 replyCategory = null
             }
         }

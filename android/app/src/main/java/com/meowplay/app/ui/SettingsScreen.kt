@@ -1,6 +1,5 @@
 package com.meowplay.app.ui
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -11,11 +10,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -37,7 +34,7 @@ fun SettingsScreen(state: MeowAppState, modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item {
-            Text("Settings", color = palette.textPrimary, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
+            Text("设置", color = palette.textPrimary, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
         }
         item {
             MeowCard(modifier = Modifier.fillMaxWidth()) {
@@ -50,7 +47,7 @@ fun SettingsScreen(state: MeowAppState, modifier: Modifier = Modifier) {
                     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                         Text("MeowPlay", color = palette.textPrimary, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
                         Text(
-                            "Made for curious cats and their humans.",
+                            "为好奇的猫咪和爱它们的人而做。",
                             color = palette.textSecondary,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -60,30 +57,30 @@ fun SettingsScreen(state: MeowAppState, modifier: Modifier = Modifier) {
             }
         }
         item {
-            SettingsSection(title = "Plan") {
-                Text("♥  Every sound is free", color = palette.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            SettingsSection(title = "使用方案") {
+                Text("♥  所有音效均可免费使用", color = palette.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                 Text(
-                    "Every sound and feature is free. No subscriptions, no ads, no account. If MeowPlay makes you smile, voluntary tips are welcome on the support page.",
+                    "所有音效和功能都免费开放，无订阅、无广告、无需注册账号。如果 MeowPlay 让你会心一笑，欢迎到支持页面自愿赞赏。",
                     color = palette.textSecondary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     lineHeight = 17.sp,
                 )
-                SettingsLinkRow(text = "Support MeowPlay", onClick = { openUrl(context, AppConfig.SUPPORT_URL) })
+                SettingsLinkRow(text = "支持 MeowPlay", onClick = { openUrl(context, AppConfig.SUPPORT_URL) })
             }
         }
         item {
-            SettingsSection(title = "About your data") {
-                SettingsLine("No account")
-                SettingsLine("Activity and recordings stay on this device")
-                SettingsLine("Recordings are never uploaded")
-                SettingsLine("No tracking or ads")
+            SettingsSection(title = "你的数据") {
+                SettingsLine("无需注册账号")
+                SettingsLine("使用记录和录音只保存在本机")
+                SettingsLine("录音从不上传")
+                SettingsLine("没有追踪，没有广告")
             }
         }
         item {
-            SettingsSection(title = "Sound credits") {
+            SettingsSection(title = "音效来源与致谢") {
                 Text(
-                    "Several sounds come from Creative Commons and public-domain recordings on Wikimedia Commons and Freesound. Sounds that require attribution are credited here:",
+                    "部分音效来自 Wikimedia Commons 和 Freesound 上采用知识共享（Creative Commons）许可或公有领域的录音。需要署名的音效在此列出：",
                     color = palette.textSecondary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -97,22 +94,22 @@ fun SettingsScreen(state: MeowAppState, modifier: Modifier = Modifier) {
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
-                        "Wikimedia Commons · CC BY 4.0 · trimmed, filtered, and loudness-normalized for MeowPlay",
+                        "Wikimedia Commons · CC BY 4.0 · 经裁剪、滤波与响度归一化后用于 MeowPlay",
                         color = palette.textSecondary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
                 }
-                SettingsLinkRow(text = "View source and license", onClick = { openUrl(context, AppConfig.CC_BY_SOURCE_URL) })
-                SettingsLinkRow(text = "Full credits on the support page", onClick = { openUrl(context, AppConfig.SUPPORT_URL) })
+                SettingsLinkRow(text = "查看原始来源与许可协议", onClick = { openUrl(context, AppConfig.CC_BY_SOURCE_URL) })
+                SettingsLinkRow(text = "完整致谢（支持页面）", onClick = { openUrl(context, AppConfig.SUPPORT_URL) })
             }
         }
         item {
-            SettingsSection(title = "Legal & support") {
+            SettingsSection(title = "法律与支持") {
                 SettingsLinkRow(text = "隐私政策（中文）", onClick = { openUrl(context, AppConfig.PRIVACY_URL_ZH) })
-                SettingsLinkRow(text = "Privacy", onClick = { openUrl(context, AppConfig.PRIVACY_URL) })
-                SettingsLinkRow(text = "Terms", onClick = { openUrl(context, AppConfig.TERMS_URL) })
-                SettingsLinkRow(text = "Support", onClick = { openUrl(context, AppConfig.SUPPORT_URL) })
+                SettingsLinkRow(text = "隐私政策（英文）", onClick = { openUrl(context, AppConfig.PRIVACY_URL) })
+                SettingsLinkRow(text = "用户协议", onClick = { openUrl(context, AppConfig.TERMS_URL) })
+                SettingsLinkRow(text = "支持与反馈", onClick = { openUrl(context, AppConfig.SUPPORT_URL) })
                 if (AppConfig.ICP_RECORD_NUMBER.isNotBlank()) {
                     Text(
                         "ICP备案号：${AppConfig.ICP_RECORD_NUMBER}",
@@ -123,15 +120,15 @@ fun SettingsScreen(state: MeowAppState, modifier: Modifier = Modifier) {
             }
         }
         item {
-            SettingsSection(title = "Important") {
+            SettingsSection(title = "重要提示") {
                 Text(AppConfig.DISCLAIMER, color = palette.textSecondary, fontSize = 13.sp, lineHeight = 18.sp)
                 Text(AppConfig.RECORDING_NOTE, color = palette.textSecondary, fontSize = 13.sp, lineHeight = 18.sp)
-                Text("Begin at low volume and stop if your cat seems uncomfortable.", color = palette.textSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+                Text("请从低音量开始播放，如果猫咪看起来不舒服请立即停止。", color = palette.textSecondary, fontSize = 13.sp, lineHeight = 18.sp)
             }
         }
         item {
             Text(
-                "Version ${AppConfig.APP_VERSION}",
+                "版本 ${AppConfig.APP_VERSION}",
                 color = palette.textSecondary,
                 fontSize = 13.sp,
                 modifier = Modifier.padding(start = 6.dp, bottom = 8.dp),
@@ -145,7 +142,7 @@ private fun SettingsSection(title: String, content: @Composable () -> Unit) {
     val palette = meowPalette()
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
-            text = title.uppercase(),
+            text = title,
             color = palette.textSecondary,
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,

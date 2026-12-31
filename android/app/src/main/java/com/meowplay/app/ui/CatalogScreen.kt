@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -70,7 +69,7 @@ fun CatalogScreen(
     if (state.loadError != null) {
         Box(modifier = modifier.fillMaxSize().padding(20.dp), contentAlignment = Alignment.Center) {
             MeowCard {
-                MeowEmptyState(mood = MascotMood.SHOCKED, title = "The cats are napping", message = state.loadError)
+                MeowEmptyState(mood = MascotMood.SHOCKED, title = "猫咪们正在打盹", message = state.loadError.orEmpty())
             }
         }
         return
@@ -80,8 +79,11 @@ fun CatalogScreen(
         SoundCategory.entries.filter { category -> state.cards.any { it.category == category } }
     }
     val filtered = state.cards.filter { card ->
+        val query = searchText.trim()
         (selectedCategory == null || card.category == selectedCategory) &&
-            (searchText.isBlank() || card.title.contains(searchText.trim(), ignoreCase = true))
+            (query.isEmpty() || card.title.contains(query, ignoreCase = true) ||
+                card.category.label.contains(query, ignoreCase = true) ||
+                card.id.contains(query, ignoreCase = true))
     }
 
     LazyVerticalGrid(
@@ -94,7 +96,7 @@ fun CatalogScreen(
         item(span = { GridItemSpan(maxLineSpan) }) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
-                    text = "Cat Sounds",
+                    text = "猫咪音效",
                     color = palette.textPrimary,
                     fontSize = 30.sp,
                     fontWeight = FontWeight.ExtraBold,
@@ -111,14 +113,14 @@ fun CatalogScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 CategoryChip(
-                    title = "All",
+                    title = "全部",
                     icon = Icons.Filled.Apps,
                     selected = selectedCategory == null,
                     onClick = { selectedCategory = null },
                 )
                 availableCategories.forEach { category ->
                     CategoryChip(
-                        title = category.raw,
+                        title = category.label,
                         icon = categoryIcon(category),
                         selected = selectedCategory == category,
                         onClick = { selectedCategory = category },
@@ -150,13 +152,13 @@ private fun WelcomeHeader() {
             SugarMascot(mood = MascotMood.HAPPY, size = 66.dp)
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
-                    text = "HI, I'M SUGAR",
+                    text = "嗨，我是 Sugar",
                     color = palette.roseInk,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
                 Text(
-                    text = "Tap a card. One meow, no fuss.",
+                    text = "点一下卡片，一声猫叫，就这么简单。",
                     color = palette.textPrimary,
                     fontSize = 19.sp,
                     fontWeight = FontWeight.Bold,
@@ -184,13 +186,13 @@ private fun TipCard(onClick: () -> Unit) {
             SugarMascot(mood = MascotMood.EATING, size = 52.dp)
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
-                    text = "Buy Sugar a salmon treat",
+                    text = "请 Sugar 吃条三文鱼",
                     color = palette.textPrimary,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
-                    text = "MeowPlay is free. Tips are optional, unlock nothing, and just keep Sugar in salmon.",
+                    text = "MeowPlay 全部功能免费使用。赞赏完全自愿，不解锁任何内容，只是给 Sugar 加点三文鱼。",
                     color = palette.textSecondary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -199,7 +201,7 @@ private fun TipCard(onClick: () -> Unit) {
             }
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                contentDescription = "Opens the MeowPlay support page",
+                contentDescription = "打开 MeowPlay 支持页面",
                 tint = palette.roseInk,
                 modifier = Modifier.size(22.dp),
             )
@@ -216,7 +218,7 @@ private fun SafetyBanner() {
         color = palette.mint.copy(alpha = 0.20f),
     ) {
         Text(
-            text = "Start at low volume. Stop if your cat moves away or seems uncomfortable.",
+            text = "请从低音量开始播放。如果猫咪走开或看起来不舒服，请立即停止。",
             color = palette.mintInk,
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
@@ -237,7 +239,7 @@ private fun SearchField(value: String, onValueChange: (String) -> Unit) {
         Box(modifier = Modifier.padding(horizontal = 12.dp, vertical = 11.dp)) {
             if (value.isEmpty()) {
                 Text(
-                    text = "Search playful intents",
+                    text = "搜索音效名称或分类",
                     color = palette.textSecondary,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,
@@ -341,7 +343,7 @@ fun SoundCardTile(
                 Spacer(modifier = Modifier.weight(1f))
                 Icon(
                     imageVector = if (isPlaying) Icons.Filled.GraphicEq else Icons.Filled.PlayArrow,
-                    contentDescription = if (isPlaying) "Playing" else "Play",
+                    contentDescription = if (isPlaying) "正在播放" else "播放",
                     tint = if (isPlaying) palette.roseInk else tint,
                     modifier = Modifier.size(28.dp),
                 )
@@ -355,7 +357,7 @@ fun SoundCardTile(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = if (isPlaying) "Playing…" else card.category.raw,
+                text = if (isPlaying) "播放中…" else card.category.label,
                 color = if (isPlaying) palette.roseInk else palette.textSecondary,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,

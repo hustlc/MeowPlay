@@ -1,11 +1,11 @@
 package com.meowplay.app.model
 
-enum class CatReaction(val raw: String) {
-    CAME_CLOSER("Came closer"),
-    MEOWED("Meowed"),
-    LOOKED("Looked"),
-    IGNORED("Ignored"),
-    MOVED_AWAY("Moved away");
+enum class CatReaction(val raw: String, val label: String) {
+    CAME_CLOSER("Came closer", "凑近了"),
+    MEOWED("Meowed", "喵了一声"),
+    LOOKED("Looked", "看了过来"),
+    IGNORED("Ignored", "没理我"),
+    MOVED_AWAY("Moved away", "走开了");
 
     companion object {
         fun fromRaw(raw: String): CatReaction? = entries.firstOrNull { it.raw == raw }

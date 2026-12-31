@@ -17,18 +17,18 @@ class PhraseTranslator {
         if (match != null) return PhraseTranslation(trimmed, match.first, match.second)
 
         val fallback = gentleFallback(cards) ?: return null
-        return PhraseTranslation(trimmed, fallback, "a gentle cat-sound guess")
+        return PhraseTranslation(trimmed, fallback, "一次温柔的猫叫猜测")
     }
 
     private data class IntentRule(val words: List<String>, val category: SoundCategory, val mood: String)
 
     private val rules = listOf(
-        IntentRule(listOf("come", "here", "follow", "join", "过来", "跟我", "来这里"), SoundCategory.COME_HERE, "a friendly invitation"),
-        IntentRule(listOf("play", "fun", "toy", "玩", "游戏", "玩耍"), SoundCategory.PLAY_TIME, "a playful hello"),
-        IntentRule(listOf("food", "eat", "dinner", "snack", "饭", "吃", "饿", "零食"), SoundCategory.FOOD_TIME, "a hopeful food-time sound"),
-        IntentRule(listOf("love", "cute", "hug", "cuddle", "爱", "可爱", "抱", "摸"), SoundCategory.AFFECTION, "a soft affectionate sound"),
-        IntentRule(listOf("look", "listen", "hear", "attention", "看", "听", "注意"), SoundCategory.ATTENTION, "a gentle attention call"),
-        IntentRule(listOf("what", "who", "curious", "什么", "谁", "好奇"), SoundCategory.CURIOUS_AND_SOCIAL, "a curious social sound"),
+        IntentRule(listOf("come", "here", "follow", "join", "过来", "跟我", "来这里"), SoundCategory.COME_HERE, "一份友好的邀请"),
+        IntentRule(listOf("play", "fun", "toy", "玩", "游戏", "玩耍"), SoundCategory.PLAY_TIME, "一声俏皮的问候"),
+        IntentRule(listOf("food", "eat", "dinner", "snack", "饭", "吃", "饿", "零食"), SoundCategory.FOOD_TIME, "一声满怀期待的干饭呼唤"),
+        IntentRule(listOf("love", "cute", "hug", "cuddle", "爱", "可爱", "抱", "摸"), SoundCategory.AFFECTION, "一声软软的撒娇"),
+        IntentRule(listOf("look", "listen", "hear", "attention", "看", "听", "注意"), SoundCategory.ATTENTION, "一声温柔的求关注"),
+        IntentRule(listOf("what", "who", "curious", "什么", "谁", "好奇"), SoundCategory.CURIOUS_AND_SOCIAL, "一声好奇的社交试探"),
     )
 
     private fun matchedIntent(normalized: String, cards: List<SoundCard>): Pair<SoundCard, String>? {

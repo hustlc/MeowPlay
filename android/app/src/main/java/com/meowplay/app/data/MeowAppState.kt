@@ -58,7 +58,7 @@ class MeowAppState(context: Context) {
                 appContext.assets.open("SoundCatalog.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
             )
         } catch (e: Exception) {
-            error = e.message ?: "The sound catalog is missing from this build."
+            error = e.message ?: "安装包中缺少音效目录文件。"
         }
         cards = loaded
         loadError = error

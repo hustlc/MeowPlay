@@ -55,7 +55,7 @@ fun FavoritesScreen(
 
     Column(modifier = modifier.fillMaxSize()) {
         Text(
-            text = "Favorites",
+            text = "收藏",
             color = palette.textPrimary,
             fontSize = 28.sp,
             fontWeight = FontWeight.ExtraBold,
@@ -71,7 +71,7 @@ fun FavoritesScreen(
             border = BorderStroke(1.dp, palette.cardBorder),
         ) {
             Row(modifier = Modifier.padding(3.dp)) {
-                listOf("Favorites", "Playlists").forEachIndexed { index, title ->
+                listOf("收藏", "播放列表").forEachIndexed { index, title ->
                     val selected = section == index
                     Box(
                         modifier = Modifier
@@ -107,8 +107,8 @@ fun FavoritesScreen(
                     MeowCard(modifier = Modifier.fillMaxWidth()) {
                         MeowEmptyState(
                             mood = MascotMood.SLEEPY,
-                            title = "No favorites yet",
-                            message = "Tap the heart on any sound your cat responds to, and it will nap here.",
+                            title = "还没有收藏",
+                            message = "在任何音效上点一下爱心，收藏的猫咪就会在这里打盹。",
                         )
                     }
                 }
@@ -137,7 +137,7 @@ fun FavoritesScreen(
                 val cards = state.playlistCards(expanded)
                 Column(modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
                     MeowSoftButton(
-                        text = "Back to playlists",
+                        text = "返回播放列表",
                         onClick = { expandedPlaylistId = null },
                         leadingIcon = Icons.AutoMirrored.Filled.ArrowBack,
                         modifier = Modifier.padding(vertical = 8.dp),
@@ -151,7 +151,7 @@ fun FavoritesScreen(
                     )
                     if (cards.isEmpty()) {
                         Text(
-                            text = "No sounds in this playlist yet. Open a sound and tap Add to Playlist.",
+                            text = "这个播放列表里还没有音效。打开任意音效，点击「加入播放列表」即可。",
                             color = palette.textSecondary,
                             fontSize = 14.sp,
                         )
@@ -191,7 +191,7 @@ fun FavoritesScreen(
                             ) {
                                 Box(modifier = Modifier.padding(12.dp)) {
                                     if (newPlaylistName.isEmpty()) {
-                                        Text("New playlist name", color = palette.textSecondary, fontSize = 14.sp)
+                                        Text("播放列表名称", color = palette.textSecondary, fontSize = 14.sp)
                                     }
                                     BasicTextField(
                                         value = newPlaylistName,
@@ -203,7 +203,7 @@ fun FavoritesScreen(
                                 }
                             }
                             MeowSoftButton(
-                                text = "Create",
+                                text = "创建",
                                 onClick = {
                                     if (state.createPlaylist(newPlaylistName) != null) newPlaylistName = ""
                                 },
@@ -217,8 +217,8 @@ fun FavoritesScreen(
                             MeowCard(modifier = Modifier.fillMaxWidth()) {
                                 MeowEmptyState(
                                     mood = MascotMood.SLEEPY,
-                                    title = "No playlists yet",
-                                    message = "Make a little mix for playtime, dinner, or quiet evenings.",
+                                    title = "还没有播放列表",
+                                    message = "为玩耍、开饭或安静的夜晚，创建你的专属组合吧。",
                                 )
                             }
                         }
@@ -239,7 +239,7 @@ fun FavoritesScreen(
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(playlist.name, color = palette.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                                         Text(
-                                            "${playlist.soundIds.size} sounds",
+                                            "${playlist.soundIds.size} 个音效",
                                             color = palette.textSecondary,
                                             fontSize = 12.sp,
                                             fontWeight = FontWeight.SemiBold,
@@ -252,7 +252,7 @@ fun FavoritesScreen(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Filled.Delete,
-                                            contentDescription = "Delete playlist",
+                                            contentDescription = "删除播放列表",
                                             tint = palette.textSecondary,
                                         )
                                     }

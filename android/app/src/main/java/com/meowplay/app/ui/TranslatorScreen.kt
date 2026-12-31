@@ -75,8 +75,8 @@ import kotlin.math.max
 import kotlin.math.sin
 
 private enum class Direction(val label: String) {
-    HUMAN_TO_CAT("Human → Cat"),
-    CAT_TO_HUMAN("Cat → Human"),
+    HUMAN_TO_CAT("人 → 猫"),
+    CAT_TO_HUMAN("猫 → 人"),
 }
 
 private val phraseTranslator = PhraseTranslator()
@@ -134,7 +134,7 @@ fun TranslatorScreen(state: MeowAppState, modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(18.dp),
     ) {
         Text(
-            text = "Cat Translator (for fun)",
+            text = "猫咪翻译器（纯属娱乐）",
             color = palette.textPrimary,
             fontSize = 28.sp,
             fontWeight = FontWeight.ExtraBold,
@@ -156,14 +156,14 @@ fun TranslatorScreen(state: MeowAppState, modifier: Modifier = Modifier) {
                             modifier = Modifier.size(14.dp),
                         )
                         Text(
-                            text = "Just for fun",
+                            text = "纯属娱乐",
                             color = palette.roseInk,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
                     }
                     Text(
-                        text = if (direction == Direction.HUMAN_TO_CAT) "Turn human words into a cat-sound moment." else "Hear what your cat just said.",
+                        text = if (direction == Direction.HUMAN_TO_CAT) "把你想说的话变成一声猫叫。" else "听听你的猫咪刚才说了什么。",
                         color = palette.textPrimary,
                         fontSize = 23.sp,
                         fontWeight = FontWeight.ExtraBold,
@@ -173,9 +173,9 @@ fun TranslatorScreen(state: MeowAppState, modifier: Modifier = Modifier) {
             }
             Text(
                 text = if (direction == Direction.HUMAN_TO_CAT) {
-                    "Type a phrase and MeowPlay will choose a playful sound based on its mood."
+                    "输入一句话，MeowPlay 会根据它的语气挑一段俏皮的猫叫。"
                 } else {
-                    "Record your cat's meows and MeowPlay turns their rhythm and loudness into a playful human phrase. On-device, for fun only."
+                    "录下猫咪的叫声，MeowPlay 会在本机把叫声的节奏和音量变成一句好玩的解读。仅供娱乐。"
                 },
                 color = palette.textSecondary,
                 fontSize = 15.sp,
@@ -218,23 +218,23 @@ fun TranslatorScreen(state: MeowAppState, modifier: Modifier = Modifier) {
         }
 
         if (direction == Direction.HUMAN_TO_CAT) {
-            Text("What do you want to say?", color = palette.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            Text("你想说什么？", color = palette.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
             PhraseField(
-                placeholder = "For example: Come here, little friend",
+                placeholder = "例如：过来陪我玩",
                 value = humanPhrase,
                 onValueChange = { humanPhrase = it },
             )
             MeowPrimaryButton(
-                text = "Make It Meow",
+                text = "翻译成猫叫",
                 onClick = { humanResult = phraseTranslator.translate(humanPhrase, state.cards) },
                 enabled = humanPhrase.isNotBlank() && state.cards.isNotEmpty(),
                 leadingIcon = Icons.Filled.AutoAwesome,
             )
             HumanResultCard(state = state, result = humanResult, onPlay = { togglePlay(it) })
         } else {
-            Text("Catch your cat's meow", color = palette.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            Text("捕捉猫咪的叫声", color = palette.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
             Text(
-                text = "Tap the microphone, let your cat talk for up to ${CatVoiceRecorder.MAX_DURATION.toInt()} seconds, then tap stop. MeowPlay reads the rhythm and loudness of the sound — not the words — and turns it into a playful human phrase.",
+                text = "点击麦克风，让你的猫咪说上最多 ${CatVoiceRecorder.MAX_DURATION.toInt()} 秒，然后点停止。MeowPlay 只解读声音的节奏和音量，而不是内容，再把它变成一句好玩的解读。",
                 color = palette.textSecondary,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Medium,
@@ -243,8 +243,8 @@ fun TranslatorScreen(state: MeowAppState, modifier: Modifier = Modifier) {
 
             when (recorder.phase) {
                 CatVoiceRecorder.Phase.IDLE -> RecordButton(
-                    title = "Start Recording",
-                    subtitle = "Tap to record your cat",
+                    title = "开始录音",
+                    subtitle = "点击麦克风录下猫咪的声音",
                 ) { startRecording() }
 
                 CatVoiceRecorder.Phase.RECORDING -> RecordingStage(recorder)
@@ -255,7 +255,7 @@ fun TranslatorScreen(state: MeowAppState, modifier: Modifier = Modifier) {
                         horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
                     ) {
                         CircularProgressIndicator(color = palette.roseInk, modifier = Modifier.size(22.dp), strokeWidth = 2.5.dp)
-                        Text("Reading the meows…", color = palette.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Text("正在解读猫叫…", color = palette.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
 
@@ -270,7 +270,7 @@ fun TranslatorScreen(state: MeowAppState, modifier: Modifier = Modifier) {
                 )
 
                 CatVoiceRecorder.Phase.FAILED -> RecordingFailedCard(
-                    message = recorder.failureMessage ?: "Please try again.",
+                    message = recorder.failureMessage ?: "请重试。",
                     onTryAgain = { startRecording() },
                 )
             }
@@ -286,7 +286,7 @@ fun TranslatorScreen(state: MeowAppState, modifier: Modifier = Modifier) {
                     onPlay = { togglePlay(it) },
                 )
                 MeowSoftButton(
-                    text = "Record Another",
+                    text = "再录一次",
                     onClick = {
                         recorder.reset()
                         catResult = null
@@ -306,8 +306,8 @@ fun TranslatorScreen(state: MeowAppState, modifier: Modifier = Modifier) {
                 MeowCard(modifier = Modifier.fillMaxWidth()) {
                     MeowEmptyState(
                         mood = MascotMood.SMUG,
-                        title = "Waiting for the meows",
-                        message = "Tap the microphone and let your cat speak. No microphone? Type “meow” or tap the sounds they made below.",
+                        title = "等待猫叫中",
+                        message = "点一下麦克风，让你的猫咪开口。没有麦克风？可以在下方输入“喵”或点选它发出的声音。",
                     )
                 }
             }
@@ -337,7 +337,7 @@ fun TranslatorScreen(state: MeowAppState, modifier: Modifier = Modifier) {
             color = palette.mint.copy(alpha = 0.20f),
         ) {
             Text(
-                text = "Entertainment only. Cats may respond differently. Start quietly and stop if your cat seems uncomfortable.",
+                text = "仅供娱乐。每只猫咪的反应可能不同。请从低音量开始，如果猫咪看起来不舒服请立即停止。",
                 color = palette.mintInk,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -377,14 +377,14 @@ private fun HumanResultCard(state: MeowAppState, result: PhraseTranslation?, onP
     if (result != null) {
         MeowCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("PLAYFUL INTERPRETATION", color = palette.roseInk, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                Text("趣味解读", color = palette.roseInk, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 Text("“${result.phrase}”", color = palette.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
-                Text("becomes ${result.mood}:", color = palette.textSecondary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                Text("听起来是${result.mood}：", color = palette.textSecondary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(result.card.title, color = palette.textPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                         Text(
-                            result.card.category.raw,
+                            result.card.category.label,
                             color = palette.categoryColor(result.card.category),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -392,15 +392,15 @@ private fun HumanResultCard(state: MeowAppState, result: PhraseTranslation?, onP
                     }
                     RoundPlayButton(state = state, card = result.card, onClick = { onPlay(result.card) })
                 }
-                Text("Keyword match only. Entertainment, not real translation.", color = palette.textSecondary, fontSize = 11.sp)
+                Text("仅按关键词匹配，仅供娱乐，不是真正的翻译。", color = palette.textSecondary, fontSize = 11.sp)
             }
         }
     } else {
         MeowCard(modifier = Modifier.fillMaxWidth()) {
             MeowEmptyState(
                 mood = MascotMood.CURIOUS,
-                title = "Your result will appear here",
-                message = "Try “过来陪我玩” or “I love you, cat.”",
+                title = "解读结果会显示在这里",
+                message = "试试输入“过来陪我玩”或“我爱你，猫咪”。",
             )
         }
     }
@@ -421,7 +421,7 @@ private fun RoundPlayButton(state: MeowAppState, card: SoundCard, onClick: () ->
     ) {
         Icon(
             imageVector = if (isPlaying) Icons.Filled.Stop else Icons.Filled.PlayArrow,
-            contentDescription = if (isPlaying) "Stop sound" else "Play cat sound",
+            contentDescription = if (isPlaying) "停止播放" else "播放猫叫",
             tint = Color.White,
             modifier = Modifier.size(24.dp),
         )
@@ -470,7 +470,7 @@ private fun RecordingStage(recorder: CatVoiceRecorder) {
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Box(modifier = Modifier.size(10.dp).background(palette.strawberry, CircleShape))
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Recording…", color = palette.strawberry, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text("录音中…", color = palette.strawberry, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.weight(1f))
                 Text(
                     text = String.format(java.util.Locale.US, "%.1f / %.0fs", recorder.elapsed, CatVoiceRecorder.MAX_DURATION),
@@ -505,10 +505,10 @@ private fun RecordingStage(recorder: CatVoiceRecorder) {
                     .clickable { recorder.stop() },
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Filled.Stop, contentDescription = "Stop recording and translate", tint = Color.White, modifier = Modifier.size(30.dp))
+                Icon(Icons.Filled.Stop, contentDescription = "停止录音并解读", tint = Color.White, modifier = Modifier.size(30.dp))
             }
-            Text("Stop & Translate", color = palette.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
-            Text("Tap to finish recording", color = palette.textSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            Text("停止并解读", color = palette.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            Text("点一下结束录音", color = palette.textSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
         }
     }
 }
@@ -518,15 +518,15 @@ private fun MicrophoneDeniedCard(onOpenSettings: () -> Unit, onTryAgain: () -> U
     val palette = meowPalette()
     MeowCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("Microphone access is off", color = palette.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            Text("麦克风权限未开启", color = palette.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
             Text(
-                "Turn on microphone access for MeowPlay in Settings to record your cat. Recordings are processed on this device and never uploaded. You can still type or tap their sounds below.",
+                "请在系统设置中为 MeowPlay 开启麦克风权限，才能录下猫咪的声音。录音只在本机处理、绝不上传。你也可以在下方输入或点选它发出的声音。",
                 color = palette.textSecondary,
                 fontSize = 15.sp,
                 lineHeight = 21.sp,
             )
-            MeowPrimaryButton(text = "Open Settings", onClick = onOpenSettings)
-            MeowSoftButton(text = "Try Again", onClick = onTryAgain, modifier = Modifier.fillMaxWidth())
+            MeowPrimaryButton(text = "打开系统设置", onClick = onOpenSettings)
+            MeowSoftButton(text = "重试", onClick = onTryAgain, modifier = Modifier.fillMaxWidth())
         }
     }
 }
@@ -538,10 +538,10 @@ private fun RecordingFailedCard(message: String, onTryAgain: () -> Unit) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Icon(Icons.Filled.Warning, contentDescription = null, tint = palette.butterInk, modifier = Modifier.size(18.dp))
-                Text("That didn’t record", color = palette.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                Text("这次没有录到", color = palette.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
             }
             Text(message, color = palette.textSecondary, fontSize = 15.sp, lineHeight = 21.sp)
-            MeowPrimaryButton(text = "Try Again", onClick = onTryAgain, leadingIcon = Icons.Filled.Mic)
+            MeowPrimaryButton(text = "重试", onClick = onTryAgain, leadingIcon = Icons.Filled.Mic)
         }
     }
 }
@@ -557,7 +557,7 @@ private fun CatResultCard(
     val palette = meowPalette()
     MeowCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("WHAT YOUR CAT MEANT", color = palette.roseInk, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            Text("猫咪的意思", color = palette.roseInk, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (showsRecording) {
                     Icon(Icons.Filled.GraphicEq, contentDescription = null, tint = palette.roseInk, modifier = Modifier.size(18.dp))
@@ -585,9 +585,9 @@ private fun CatResultCard(
                 androidx.compose.material3.HorizontalDivider(color = palette.cardBorder)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        Text("YOUR RECORDING", color = palette.roseInk, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                        Text("Tap to replay your cat", color = palette.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
-                        Text("Kept only on this device", color = palette.textSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text("你的录音", color = palette.roseInk, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text("点一下重播猫咪的录音", color = palette.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                        Text("只保存在本机", color = palette.textSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     }
                     Box(
                         modifier = Modifier
@@ -599,7 +599,7 @@ private fun CatResultCard(
                     ) {
                         Icon(
                             imageVector = if (recorder.isPlayingBack) Icons.Filled.Stop else Icons.Filled.PlayArrow,
-                            contentDescription = if (recorder.isPlayingBack) "Stop your recording" else "Play your recording",
+                            contentDescription = if (recorder.isPlayingBack) "停止播放你的录音" else "播放你的录音",
                             tint = Color.White,
                             modifier = Modifier.size(24.dp),
                         )
@@ -613,10 +613,10 @@ private fun CatResultCard(
                 androidx.compose.material3.HorizontalDivider(color = palette.cardBorder)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        Text("SUGGESTED REPLY", color = palette.roseInk, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                        Text("建议回复", color = palette.roseInk, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                         Text(reply.title, color = palette.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
                         Text(
-                            reply.category.raw,
+                            reply.category.label,
                             color = palette.categoryColor(reply.category),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -628,9 +628,9 @@ private fun CatResultCard(
 
             Text(
                 text = if (showsRecording) {
-                    "Rhythm and loudness only — not speech recognition. Recordings stay on this device and are never uploaded. Entertainment, not real translation."
+                    "只分析节奏和音量，不是语音识别。录音只保存在本机、绝不上传。仅供娱乐，不是真正的翻译。"
                 } else {
-                    "Keyword matching only. Entertainment, not real translation. Cats remain a mystery."
+                    "仅按关键词匹配，仅供娱乐，不是真正的翻译。猫咪依然是谜。"
                 },
                 color = palette.textSecondary,
                 fontSize = 11.sp,
@@ -666,7 +666,7 @@ private fun TypedFallback(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    text = "No microphone? Type or tap instead",
+                    text = "没有麦克风？也可以打字或点选",
                     color = palette.roseInk,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
@@ -690,7 +690,7 @@ private fun TypedFallback(
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            "Or describe the sounds they made",
+                            "或者描述它发出的声音",
                             color = palette.textSecondary,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -698,7 +698,7 @@ private fun TypedFallback(
                         )
                         if (catSpeech.isNotEmpty()) {
                             Text(
-                                "Clear",
+                                "清空",
                                 color = palette.roseInk,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold,
@@ -707,7 +707,7 @@ private fun TypedFallback(
                         }
                     }
                     PhraseField(
-                        placeholder = "Type it out: meow, meow meow, mrrp…",
+                        placeholder = "输入猫叫：喵、喵 喵、咪呜……",
                         value = catSpeech,
                         onValueChange = onCatSpeechChange,
                     )
@@ -723,7 +723,7 @@ private fun TypedFallback(
                                 border = BorderStroke(1.dp, palette.cardBorder),
                             ) {
                                 Text(
-                                    text = token.raw,
+                                    text = token.label,
                                     color = palette.textPrimary,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold,
@@ -733,7 +733,7 @@ private fun TypedFallback(
                         }
                     }
                     MeowPrimaryButton(
-                        text = "Decode This Meow",
+                        text = "解读这声猫叫",
                         onClick = onDecode,
                         enabled = decodeEnabled,
                         leadingIcon = Icons.Filled.GraphicEq,
