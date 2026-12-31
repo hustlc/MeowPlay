@@ -55,7 +55,7 @@ jobs:
           fi
           if [ -n "$SDKM" ]; then
             yes | "$SDKM" --licenses >/dev/null 2>&1 || true
-            "$SDKM" "platforms;android-37.0" "build-tools;37.0.0" >/dev/null || true
+            "$SDKM" "platforms;android-37.0" "platforms;android-37.1" "build-tools;37.0.0" >/dev/null || true
           else
             echo "sdkmanager not found; relying on preinstalled Android SDK at $SDK"
           fi
